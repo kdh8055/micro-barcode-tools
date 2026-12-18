@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Product Barcode Generator | Free PNG &amp; SVG</title>
+  <meta name="description" content="Generate printable barcodes for Shopify POS and retail tags." />
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #eef1f5; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
+    label { display: block; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
+    .btn-row { display: flex; gap: 10px; margin-top: 16px; }
+    button { flex: 1; padding: 12px; border: 0; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-svg { background: #38bdf8; color: #05131c; }
+    .btn-png { background: #22c55e; color: #051a0d; }
+    .preview-box { background: #fff; border-radius: 10px; padding: 28px 16px; text-align: center; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .preview-title { color: #111; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .preview-price { color: #333; font-size: 13px; margin-top: 2px; }
+    .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Shopify Product Barcode Generator</h1>
+    <p class="sub">Generate print-ready barcodes for Etsy, Amazon, Shopify, and retail packaging. 100% browser-based — no uploads required.</p>
+
+    <div class="grid">
+      <div class="card">
+        <label for="format">Barcode Format</label>
+        <select id="format">
+          <option value="CODE128" selected>CODE128 (SKU / General)</option>
+          <option value="EAN13">EAN-13 (Global Retail)</option>
+          <option value="UPC">UPC-A (US/Canada Retail)</option>
+          <option value="CODE39">CODE39 (Inventory / Warehouse)</option>
+        </select>
+
+        <label for="code">Barcode Value / SKU</label>
+        <input id="code" type="text" value="SHOP-101" />
+
+        <label for="labelTitle">Product Name (Optional)</label>
+        <input id="labelTitle" type="text" value="Tote Bag" />
+
+        <label for="labelPrice">Price / Note (Optional)</label>
+        <input id="labelPrice" type="text" value="$15.00" />
+
+        <label for="height">Bar Height (px)</label>
+        <input id="height" type="number" value="80" min="30" max="180" />
+
+        <div class="btn-row">
+          <button class="btn-svg" id="dlSvg">Download SVG</button>
+          <button class="btn-png" id="dlPng">Download PNG</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-box" id="labelCard">
+          <div class="preview-title" id="pvTitle">Handmade Soy Candle 8oz</div>
+          <svg id="barcode"></svg>
+          <div class="preview-price" id="pvPrice">$18.00</div>
+        </div>
+        <p id="err" style="color:#f87171;font-size:12px;text-align:center;margin:10px 0 0;"></p>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;font-size:12px;line-height:1.8;color:#9aa3b2;"><strong>More Free Barcode Tools:</strong> <a href="/templates/code128-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">CODE128 Barcode</a> · <a href="/templates/ean13-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">EAN-13 Barcode</a> · <a href="/templates/upc-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">UPC-A Barcode</a> · <a href="/templates/code39-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">CODE39 Barcode</a> · <a href="/templates/etsy-product-label-generator.html" style="color:#38bdf8;text-decoration:none;">Etsy Product Barcode & Label</a> · <a href="/templates/amazon-sku-label-generator.html" style="color:#38bdf8;text-decoration:none;">Amazon SKU Barcode Label</a> · <a href="/templates/shopify-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Shopify Product Barcode</a> · <a href="/templates/jewelry-tag-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Jewelry Price Tag Barcode</a> · <a href="/templates/candle-label-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Candle Label Barcode</a> · <a href="/templates/clothing-hang-tag-barcode.html" style="color:#38bdf8;text-decoration:none;">Clothing Hang Tag Barcode</a> · <a href="/templates/bakery-product-label-barcode.html" style="color:#38bdf8;text-decoration:none;">Bakery & Food Label Barcode</a> · <a href="/templates/coffee-bag-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Coffee Bag Retail Barcode</a> · <a href="/templates/soap-bar-label-barcode.html" style="color:#38bdf8;text-decoration:none;">Handmade Soap Barcode</a> · <a href="/templates/asset-tag-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Equipment Asset Tag Barcode</a> · <a href="/templates/library-book-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Library Book Barcode</a> · <a href="/templates/warehouse-bin-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Warehouse Bin Label Barcode</a> · <a href="/templates/serial-number-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Serial Number Barcode</a> · <a href="/templates/price-sticker-barcode-generator.html" style="color:#38bdf8;text-decoration:none;">Retail Price Sticker Barcode</a> · <a href="/templates/small-business-barcode-maker.html" style="color:#38bdf8;text-decoration:none;">Small Business Barcode Maker (Free)</a> · <a href="/templates/svg-barcode-generator-free.html" style="color:#38bdf8;text-decoration:none;">SVG Vector Barcode</a></div>
+    <!-- Future AdSense / Gumroad slot -->
+    <div class="monetize-box">
+      <div style="font-size:15px; font-weight:700; color:#eef1f5; margin-bottom:6px;">
+        Need Bulk Label Templates? Or Support This Free Tool
+      </div>
+      <div style="font-size:13px; color:#9aa3b2; margin-bottom:14px;">
+        Save hours preparing Etsy, Amazon FBA, and retail product stickers with ready-to-print template packs.
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener"
+           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#0070ba; color:#fff; font-weight:700; font-size:14px; text-decoration:none;">
+          Tip via PayPal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmtEl = document.getElementById("format");
+    const codeEl = document.getElementById("code");
+    const titleEl = document.getElementById("labelTitle");
+    const priceEl = document.getElementById("labelPrice");
+    const hEl = document.getElementById("height");
+    const pvTitle = document.getElementById("pvTitle");
+    const pvPrice = document.getElementById("pvPrice");
+    const errEl = document.getElementById("err");
+
+    function render() {
+      errEl.textContent = "";
+      pvTitle.textContent = titleEl.value;
+      pvPrice.textContent = priceEl.value;
+      try {
+        JsBarcode("#barcode", codeEl.value.trim() || "0", {
+          format: fmtEl.value,
+          lineColor: "#000000",
+          background: "#ffffff",
+          width: 2,
+          height: Number(hEl.value) || 80,
+          displayValue: true,
+          fontSize: 14,
+          margin: 10
+        });
+      } catch (e) {
+        errEl.textContent = "Invalid value for " + fmtEl.value + " format. (Tip: EAN-13 needs 12-13 digits, UPC needs 11-12 digits)";
+      }
+    }
+
+    [fmtEl, codeEl, titleEl, priceEl, hEl].forEach(el => el.addEventListener("input", render));
+    render();
+
+    document.getElementById("dlSvg").addEventListener("click", () => {
+      const svg = document.getElementById("barcode").outerHTML;
+      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = (codeEl.value.trim() || "barcode") + ".svg";
+      a.click();
+    });
+
+    document.getElementById("dlPng").addEventListener("click", () => {
+      const svgEl = document.getElementById("barcode");
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = (codeEl.value.trim() || "barcode") + ".png";
+        a.click();
+      };
+      img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
+    });
+  </script>
+</body>
+</html>
