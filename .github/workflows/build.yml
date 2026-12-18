@@ -1,0 +1,22 @@
+name: Auto Generate Barcode SEO Pages
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'index.html', 'generate_pages.py', '.github/workflows/build.yml' ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python generate_pages.py
+      - run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add templates sitemap.xml
+          git diff --staged --quiet || (git commit -m "Auto update barcode SEO pages" && git push)
