@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://micro-barcode-tools.kdh8055.workers.dev/sitemap.xml
