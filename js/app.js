@@ -590,6 +590,10 @@
     if (next) next.disabled = activeIdx >= total - 1;
   }
 
+  function useCompactPageNav(totalPages) {
+    return totalPages >= 6 || (window.innerWidth <= 1140 && totalPages >= 4);
+  }
+
   function renderPageNavigation(doc) {
     const pillsWrap = document.getElementById('pagePills');
     const compactWrap = document.getElementById('pageNavCompact');
@@ -602,7 +606,9 @@
       return;
     }
 
-    if (n <= 5) {
+    const activeIdx = Math.min(window.MicroShell ? window.MicroShell.state.activePage : 0, n - 1);
+
+    if (!useCompactPageNav(n)) {
       if (compactWrap) compactWrap.hidden = true;
       if (pillsWrap) {
         pillsWrap.innerHTML = '';
@@ -610,14 +616,14 @@
         for (let i = 0; i < n; i++) {
           const pill = document.createElement('button');
           pill.type = 'button';
-          pill.className = 'page-pill' + (i === 0 ? ' active' : '');
+          pill.className = 'page-pill' + (i === activeIdx ? ' active' : '');
           pill.dataset.page = String(i);
           pill.textContent = `P${i + 1}`;
           pillsWrap.appendChild(pill);
         }
       }
     } else {
-      // 6+ pages: Compact smart navigator [ ‹ ] [ P1 / 12 ▾ ] [ › ] (never clips!)
+      // 6+ pages (or 4+ pages on <=1140px tablet): Compact smart navigator [ ‹ ] [ P1 / N ▾ ] [ › ]
       if (pillsWrap) { pillsWrap.innerHTML = ''; pillsWrap.hidden = true; }
       if (compactWrap && sel) {
         compactWrap.hidden = false;
@@ -626,7 +632,7 @@
           opts += `<option value="${i}">P${i + 1} / ${n}</option>`;
         }
         sel.innerHTML = opts;
-        syncCompactPageNav(0, n);
+        syncCompactPageNav(activeIdx, n);
       }
     }
   }
@@ -1055,7 +1061,7 @@
       },
       onZoomChange: () => applyZoomToSheets(),
       onActivePageChange: (idx, total) => {
-        if (total >= 6) syncCompactPageNav(idx, total);
+        if (useCompactPageNav(total)) syncCompactPageNav(idx, total);
       },
       onLangChange: () => {
         syncVisibility();
@@ -1065,6 +1071,9 @@
     });
 
     wireEvents();
+    window.addEventListener('resize', () => {
+      if (currentDoc) renderPageNavigation(currentDoc);
+    }, { passive: true });
     syncAllControlsFromState();
     updateAll();
     window.MicroShell.setZoomMode('fit');

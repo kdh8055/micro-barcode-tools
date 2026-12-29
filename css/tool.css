@@ -573,6 +573,13 @@
   flex-shrink: 0;
 }
 
+/* Narrow Desktop / iPad Pro Portrait (<= 1280px): hide duplicate toolbar scan badge so Page Pills never clip */
+@media (max-width: 1280px) {
+  .toolbar-scan-badge {
+    display: none;
+  }
+}
+
 /* Mobile Polish */
 @media (max-width: 960px) {
   .dim-prefix-wrap {
@@ -580,9 +587,6 @@
   }
   .layout-card {
     padding: 7px 3px 6px;
-  }
-  .toolbar-scan-badge {
-    display: none;
   }
   .curr-btn {
     min-width: 28px;

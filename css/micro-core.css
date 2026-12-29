@@ -163,6 +163,11 @@ html, body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
+/* Guarantee HTML [hidden] always wins over flex/grid utilities */
+[hidden] {
+  display: none !important;
+}
+
 button, input, select, textarea {
   font-family: inherit;
 }
@@ -1168,6 +1173,47 @@ input[type="range"] {
   gap: 8px;
 }
 
+/* Field header row with inline action button or quick chips */
+.field-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.field-head-row label {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini-link-btn {
+  padding: 0 9px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-input);
+  color: var(--text-sub);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+}
+.mini-link-btn:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
 .sub-divider {
   height: 1px;
   background: var(--border);
@@ -1382,6 +1428,54 @@ input[type="range"] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-text);
+}
+
+/* Smart Compact Page Navigator (auto-used for 6+ pages to prevent toolbar clipping) */
+.page-nav-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.page-nav-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-input);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.12s, border-color 0.12s;
+}
+.page-nav-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+.page-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.page-jump-select {
+  height: 26px;
+  padding: 0 20px 0 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+  min-width: 72px;
+}
+.page-jump-select option {
+  background: var(--surface);
+  color: var(--text);
 }
 
 .divider-v {
@@ -1651,6 +1745,17 @@ input[type="range"] {
 }
 
 /* Fonts List & Status Notes */
+.fonts-group-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 12px 0 6px;
+}
+.fonts-group-label:first-of-type {
+  margin-top: 6px;
+}
 .font-list {
   display: flex;
   flex-direction: column;
@@ -1664,8 +1769,26 @@ input[type="range"] {
   padding: 8px 11px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--surface-2);
+  background: var(--surface-input);
   font-size: 12.5px;
+}
+.font-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.font-item-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.font-item-sample {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .font-item a {
   font-size: 11.5px;
@@ -1760,6 +1883,13 @@ input[type="range"] {
   .page-info {
     font-size: 11px;
     padding: 4px 8px;
+  }
+}
+
+@media (max-width: 1280px) {
+  /* Hide secondary optional badges in toolbar-center on tablet/narrow desktop so Page Pills never clip */
+  .toolbar-center .toolbar-meta-badge {
+    display: none;
   }
 }
 
