@@ -1,0 +1,2384 @@
+/* ==========================================================================
+   Micro Studio UI v2.1 — Unified Core Stylesheet (Single Source of Truth)
+   Path in workspace:  micro-studio/_shared/micro-core.css
+   Path in each repo:  css/micro-core.css (synced via _shared/sync-core.ps1)
+
+   Design Highlights:
+   - Eye-friendly Neutral Gray Light & Pure Dark Gray Dark (zero blue tint)
+   - Active accents: Light = Blue (#2563EB) + Dark Gray (#27272A)
+                     Dark  = Blue (#3B82F6) + Light Gray (#E4E4E7)
+   - Chrome / Folder-Flap Mode Tabs with subtle Blue LED ambient glow
+   - External tactile Number Stepper buttons (.num-stepper)
+   - Front-aligned Checkboxes with subtle row divider & hover highlight
+     (+ optional dotted leader-line for right-aligned switches)
+   - 3-Zone Workspace Toolbar:
+       Left:   Reset (refined rose) · Save · Load
+       Center: Page/Canvas Info + Scroll-Synced Page Pills
+       Right:  Fit (zero scrollbar on 1-page) · 100% · − · + · Zoom% · Download
+   - Mobile: Full-width Envelope-Flap Folder Sheet rising over the editor
+     (keeps top title visible for physical depth + bottom Download action bar)
+   ========================================================================== */
+
+:root {
+  /* Light Mode — Soft Neutral Studio Gray (low eye strain) */
+  --bg: #e5e7eb;
+  --workspace-bg: #dfe2e6;
+  --surface: #f3f4f6;
+  --surface-2: #e6e8ec;
+  --surface-recessed: #dcdfe5;
+  --surface-input: #f9fafb;
+  --surface-hover: #e5e7eb;
+  --row-hover: #e4e7ec;
+  --border: #d1d5db;
+  --border-strong: #b8bec7;
+
+  --text: #18181b;
+  --text-sub: #4b5563;
+  --text-muted: #6b7280;
+
+  /* Light Active Accents: Blue + Dark Gray */
+  --accent: #27272a;
+  --accent-hover: #18181b;
+  --accent-text: #ffffff;
+  --accent-soft: #e4e4e7;
+
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: rgba(37, 99, 235, 0.10);
+  --blue-glow: rgba(37, 99, 235, 0.22);
+  --blue-border: rgba(37, 99, 235, 0.38);
+
+  /* Semantic Status & Reset Rose */
+  --amber: #b45309;
+  --amber-bg: #fef3c7;
+  --amber-border: #f59e0b;
+  --rose: #be123c;
+  --rose-bg: #ffe4e6;
+  --rose-bg-soft: rgba(255, 228, 230, 0.52);
+  --rose-border: rgba(190, 18, 60, 0.36);
+  --rose-border-strong: #f43f5e;
+  --emerald: #047857;
+  --emerald-bg: #d1fae5;
+  --emerald-border: #6ee7b7;
+
+  /* Official Brand Key Colors (Solid only, no gradients) */
+  --gumroad-bg: #ff90e8;
+  --gumroad-text: #111111;
+  --gumroad-border: #e572cf;
+  --paypal-bg: #0070ba;
+  --paypal-text: #ffffff;
+  --paypal-border: #005ea6;
+
+  /* Surfaces & Shadows */
+  --toolbar-bg: rgba(243, 244, 246, 0.96);
+  --sheet-shadow: 0 12px 32px rgba(24, 24, 27, 0.14), 0 2px 6px rgba(24, 24, 27, 0.06);
+  --modal-shadow: 0 24px 52px rgba(0, 0, 0, 0.28);
+  --flap-shadow-up: 0 -8px 22px rgba(24, 24, 27, 0.16), 0 -2px 5px rgba(24, 24, 27, 0.08);
+  --flap-shadow-down: 0 6px 16px rgba(24, 24, 27, 0.12), 0 1px 3px rgba(24, 24, 27, 0.08);
+
+  /* Geometry */
+  --radius: 10px;
+  --radius-sm: 7px;
+  --radius-xs: 5px;
+  --sidebar-w: 424px;
+  --toolbar-h: 52px;
+  --mobile-peek-top: 66px;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode — Pure Neutral Dark Gray (zero blue tint) */
+  --bg: #141416;
+  --workspace-bg: #141416;
+  --surface: #1c1c1f;
+  --surface-2: #252529;
+  --surface-recessed: #121215;
+  --surface-input: #222226;
+  --surface-hover: #2d2d33;
+  --row-hover: #32323b;
+  --border: #323238;
+  --border-strong: #45454d;
+
+  --text: #f4f4f5;
+  --text-sub: #c4c4cc;
+  --text-muted: #8e8e98;
+
+  /* Dark Active Accents: Blue + Light Gray */
+  --accent: #e4e4e7;
+  --accent-hover: #f4f4f5;
+  --accent-text: #18181b;
+  --accent-soft: #2a2a30;
+
+  --blue: #3b82f6;
+  --blue-dark: #93c5fd;
+  --blue-soft: rgba(59, 130, 246, 0.18);
+  --blue-glow: rgba(59, 130, 246, 0.34);
+  --blue-border: rgba(96, 165, 250, 0.50);
+
+  /* Semantic Status & Reset Rose */
+  --amber: #fcd34d;
+  --amber-bg: rgba(245, 158, 11, 0.16);
+  --amber-border: rgba(245, 158, 11, 0.45);
+  --rose: #fda4af;
+  --rose-bg: rgba(244, 63, 94, 0.22);
+  --rose-bg-soft: rgba(244, 63, 94, 0.12);
+  --rose-border: rgba(253, 164, 175, 0.34);
+  --rose-border-strong: #fb7185;
+  --emerald: #6ee7b7;
+  --emerald-bg: rgba(16, 185, 129, 0.16);
+  --emerald-border: rgba(52, 211, 153, 0.45);
+
+  /* Official Brand Key Colors (Solid only) */
+  --gumroad-bg: #ff90e8;
+  --gumroad-text: #111111;
+  --gumroad-border: #ffb3ef;
+  --paypal-bg: #0070ba;
+  --paypal-text: #ffffff;
+  --paypal-border: #1a8cd8;
+
+  --toolbar-bg: rgba(28, 28, 31, 0.96);
+  --sheet-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --modal-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
+  --flap-shadow-up: 0 -10px 28px rgba(0, 0, 0, 0.55), 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --flap-shadow-down: 0 8px 20px rgba(0, 0, 0, 0.50), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Prevent number jitter across sliders, counters, and zoom badges */
+.val-tag, .zoom-tag, .page-info, .set-meta, .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   App Shell (Desktop 2-Pane)
+   ========================================================================== */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app[data-ui-mode="basic"] .detail-only {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Left Sidebar & Micro Studio Brand Header
+   ========================================================================== */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.brand {
+  padding: 11px 14px 9px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  background: var(--surface);
+  position: relative;
+  z-index: 5;
+}
+
+.brand-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-studio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-sub);
+  text-decoration: none;
+  user-select: none;
+  min-width: 0;
+}
+
+.brand-gear {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--blue);
+}
+
+.brand-studio-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.brand-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.brand-title-block {
+  min-width: 0;
+}
+
+.brand h1 {
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dark / Light Theme Toggle (Distinct circular pill after divider, right of CN flag) */
+.theme-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid #27272a;
+  background: #27272a;
+  color: #f4f4f5;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  transition: transform 0.14s ease, filter 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+.theme-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+.theme-btn:active {
+  transform: scale(0.95);
+}
+.theme-btn svg {
+  width: 13.5px;
+  height: 13.5px;
+}
+[data-theme="dark"] .theme-btn {
+  background: #2a2a32;
+  border-color: rgba(251, 191, 36, 0.52);
+  color: #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.18);
+}
+[data-theme="light"] .theme-btn .icon-sun { display: none; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+/* Inline SVG Flag Language Switcher (EN / KR / JP / ZH) */
+.lang-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  width: 26px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-input);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  opacity: 0.56;
+  transition: opacity 0.14s, border-color 0.14s, background-color 0.14s;
+}
+.lang-btn:hover {
+  opacity: 0.92;
+  border-color: var(--border-strong);
+}
+.lang-btn.active {
+  opacity: 1;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.flag-svg {
+  width: 16px;
+  height: 11px;
+  border-radius: 1.5px;
+  display: block;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.22);
+}
+
+/* ==========================================================================
+   Title-Below Compact Promo Strip (Gumroad + PayPal Official Solid Key Colors)
+   ========================================================================== */
+.gumroad-promo {
+  padding: 8px 14px 9px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.promo-hook {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-sub);
+  min-width: 0;
+}
+
+.promo-hook strong {
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.promo-hook .promo-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.promo-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.promo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 31px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+}
+
+.promo-btn-gumroad {
+  background: var(--gumroad-bg);
+  color: var(--gumroad-text);
+  border: 1px solid var(--gumroad-border);
+}
+.promo-btn-gumroad:hover {
+  background: #f06ad6;
+  border-color: #d64abb;
+  box-shadow: 0 4px 12px rgba(240, 106, 214, 0.44);
+  transform: translateY(-1px);
+}
+.promo-btn-gumroad:active {
+  background: #db4cc0;
+  border-color: #bf36a5;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
+  transform: translateY(0.5px) scale(0.97);
+}
+[data-theme="dark"] .promo-btn-gumroad:hover {
+  background: #ff6be1;
+  border-color: #ffc2f3;
+  box-shadow: 0 4px 14px rgba(255, 107, 225, 0.48);
+}
+[data-theme="dark"] .promo-btn-gumroad:active {
+  background: #e04ec4;
+  border-color: #ff90e8;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28);
+}
+
+.promo-btn-paypal {
+  background: var(--paypal-bg);
+  color: var(--paypal-text);
+  border: 1px solid var(--paypal-border);
+}
+.promo-btn-paypal:hover {
+  background: #005792;
+  border-color: #004778;
+  box-shadow: 0 4px 12px rgba(0, 112, 186, 0.42);
+  transform: translateY(-1px);
+}
+.promo-btn-paypal:active {
+  background: #004370;
+  border-color: #003559;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28);
+  transform: translateY(0.5px) scale(0.97);
+}
+[data-theme="dark"] .promo-btn-paypal:hover {
+  background: #0984d4;
+  border-color: #4cb4f5;
+  box-shadow: 0 4px 14px rgba(9, 132, 212, 0.48);
+}
+[data-theme="dark"] .promo-btn-paypal:active {
+  background: #005a96;
+  border-color: #0984d4;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.30);
+}
+
+/* ==========================================================================
+   Chrome / Folder-Flap Mode Tabs with Subtle Blue LED Ambient Glow
+   ========================================================================== */
+.mode-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 8px 14px 0;
+  background: var(--surface-recessed);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.mode-tab {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: color 0.16s ease, background-color 0.16s ease;
+  isolation: isolate;
+}
+
+/* Subtle sloped folder-tab feeling via top highlight + clean lift */
+.mode-tab:hover:not(.active) {
+  color: var(--text-sub);
+  background: rgba(128, 128, 136, 0.10);
+}
+
+.mode-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  border-color: var(--border);
+  margin-bottom: -1px;
+  padding-bottom: 1px;
+  height: 35px;
+  z-index: 2;
+  box-shadow: none;
+}
+
+/* Ambient Blue LED Mood-Light Diffusion behind the Active Tab (fades completely above bottom edge) */
+.mode-tab.active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 85% 82% at 50% 0%,
+    var(--blue-glow) 0%,
+    rgba(37, 99, 235, 0.05) 50%,
+    transparent 78%
+  );
+}
+
+/* Precision LED indicator bar along the top edge of active tab */
+.mode-tab.active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 2.5px;
+  border-radius: 0 0 999px 999px;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue), 0 2px 12px var(--blue-glow);
+}
+
+/* Active tab text polish */
+[data-theme="light"] .mode-tab.active {
+  color: var(--blue-dark);
+}
+[data-theme="dark"] .mode-tab.active {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(96, 165, 250, 0.55);
+}
+
+/* ==========================================================================
+   Optional Dismissible PC-Recommended Banner (for desktop-heavy tools on mobile)
+   ========================================================================== */
+.pc-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--amber-bg);
+  border-bottom: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.38;
+  flex-shrink: 0;
+}
+.pc-banner.visible {
+  display: flex;
+}
+.pc-banner-close {
+  border: none;
+  background: transparent;
+  color: currentColor;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+.pc-banner-close:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Scrollable Controls Container & Standard Form Components
+   ========================================================================== */
+.controls {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 12px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.val-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* Text / Number / Select Inputs */
+input[type="text"],
+input[type="number"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-input);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  outline: none;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue-soft);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Sidebar Bottom-Center Monochrome Watermark Logo
+   Anchors naturally to bottom of unused space via margin-top: auto
+   ========================================================================== */
+.sidebar-watermark {
+  margin-top: auto;
+  padding: 26px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-muted);
+  opacity: 0.26;
+  user-select: none;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .sidebar-watermark {
+  opacity: 0.22;
+}
+
+.sidebar-watermark svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.sidebar-watermark span {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   External Tactile Number Stepper (Right-aligned value + inline unit)
+   Usage:
+     <div class="num-stepper">
+       <div class="num-input-wrap">
+         <input type="number" step="0.01" min="0" max="1" value="0.15" />
+         <span class="num-unit">mm</span>
+       </div>
+       <button class="step-btn" data-step="-1">−</button>
+       <button class="step-btn" data-step="1">+</button>
+     </div>
+   ========================================================================== */
+.num-stepper {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.num-input-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-input);
+  border-radius: var(--radius-sm);
+  padding: 0 9px;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+.num-input-wrap:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue-soft);
+}
+
+.num-input-wrap input[type="number"] {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 7px 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: none !important;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.num-unit {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.num-stepper > input[type="number"] {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.num-stepper input[type="number"]::-webkit-outer-spin-button,
+.num-stepper input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.step-btn {
+  width: 34px;
+  min-height: 32px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s, transform 0.08s;
+}
+
+.step-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.step-btn:active {
+  transform: scale(0.95);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* ==========================================================================
+   Sliding Segmented Control (Pure CSS % math via --seg-n / --seg-i — ZERO resize bugs!)
+   ========================================================================== */
+.seg {
+  --seg-n: 2;
+  --seg-i: 0;
+  position: relative;
+  display: flex;
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 0;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.seg .seg-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / var(--seg-n));
+  transform: translateX(calc(var(--seg-i) * 100%));
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.seg.seg-animated .seg-thumb {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seg.seg-blue .seg-thumb {
+  background: var(--blue);
+}
+
+.seg button {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-xs);
+  padding: 5px 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.16s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 28px;
+}
+
+.seg button:hover {
+  color: var(--text);
+}
+
+.seg button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* When JS sliding thumb is active, button itself stays transparent over the thumb */
+.seg.has-thumb button.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.seg.seg-blue button.active {
+  background: var(--blue);
+  color: #ffffff;
+}
+.seg.seg-blue.has-thumb button.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg.seg-animated .seg-thumb {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Preset Chips — Flush Swiss Grid (.chip-grid) + Flexible Wrap (.chips)
+   ========================================================================== */
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+}
+.chip-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chip-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chip-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.chip-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.chip-grid .chip {
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 5px 6px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-input);
+  color: var(--text-sub);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.12s, color 0.12s, background-color 0.12s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.chip.blue-chip {
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+}
+.chip.blue-chip.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Front-Aligned Checkboxes with Clear Row Guide & Hover Highlight
+   ========================================================================== */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-input);
+  overflow: hidden;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-sub);
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.check-row:last-child {
+  border-bottom: none;
+}
+
+.check-row:hover {
+  background: var(--row-hover);
+  color: var(--text);
+}
+
+[data-theme="dark"] .check-row:hover {
+  background: var(--row-hover);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .check-row:hover .check-row-tag {
+  color: var(--text-sub);
+}
+
+.check-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.check-row-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.check-row-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Optional Right-Aligned Toggle Row with Subtle Dotted Leader Guide Line */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-sub);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.toggle-row:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.toggle-row .leader-line {
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  border-bottom: 1px dashed var(--border-strong);
+  opacity: 0.65;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.inline-checks {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.mini-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+  cursor: pointer;
+  user-select: none;
+}
+
+.mini-check input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.sub-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 0;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.44;
+}
+
+/* Standard Buttons */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-input);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color 0.14s, border-color 0.14s, color 0.14s, opacity 0.14s;
+  white-space: nowrap;
+  min-height: 32px;
+  flex-shrink: 0;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--text-muted);
+  transform: translateY(-0.5px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+}
+.btn.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1e40af;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.42);
+  transform: translateY(-1px);
+}
+.btn.primary:active:not(:disabled) {
+  background: #1e40af;
+  border-color: #1e3a8a;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28);
+  transform: translateY(0.5px) scale(0.97);
+}
+[data-theme="dark"] .btn.primary:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #60a5fa;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.50);
+}
+[data-theme="dark"] .btn.primary:active:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #3b82f6;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.32);
+}
+
+.btn.neutral-solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.btn.neutral-solid:hover {
+  opacity: 0.9;
+}
+
+/* Differentiated Reset Button (Refined Soft Rose/Red) */
+.btn.btn-reset,
+.btn.danger {
+  color: var(--rose);
+  border-color: var(--rose-border);
+  background: var(--rose-bg-soft);
+}
+.btn.btn-reset:hover,
+.btn.danger:hover {
+  background: var(--rose-bg);
+  border-color: var(--rose-border-strong);
+  color: var(--rose);
+}
+
+.btn.icon-only {
+  padding: 6px 8px;
+  min-width: 30px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.btn svg.dl-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Right Workspace & 3-Zone Unified Top Toolbar
+   Left:   Reset (rose) · Save · Load
+   Center: Page/Canvas Info + Scroll-Synced Page Pills
+   Right:  Fit · 100% · − · + · Zoom% · Download
+   ========================================================================== */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--workspace-bg);
+}
+
+.toolbar {
+  min-height: var(--toolbar-h);
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 6;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.toolbar-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tool-group-compact {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-info {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.page-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 1px 0;
+}
+.page-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.page-pill {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-input);
+  color: var(--text-sub);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s, border-color 0.14s, color 0.14s;
+}
+.page-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.divider-v {
+  width: 1px;
+  height: 20px;
+  background: var(--border-strong);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.zoom-tag {
+  min-width: 40px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.btn.zoom-btn {
+  min-width: 42px;
+  padding: 6px 8px;
+}
+
+.btn.zoom-btn.active {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue-dark);
+}
+
+/* Mobile-only elements hidden on desktop */
+.mobile-sheet-flap-bar,
+.mobile-preview-footer,
+.mobile-preview-dock,
+.mobile-preview-scrim {
+  display: none;
+}
+
+/* Scrollable Preview Canvas
+   - Single-page Fit: overflow hidden (ZERO scrollbar!)
+   - Multi-page or zoomed: align-items flex-start + sheet margin:auto prevents
+     negative-left flexbox scroll clipping on both PC and mobile! */
+.canvas-scroll {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-gutter: stable;
+  padding: 20px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  position: relative;
+  min-height: 0;
+}
+
+.canvas-scroll.is-fit-single {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+  justify-content: center;
+  padding: 18px;
+}
+
+/* Printable / Blueprint Page ALWAYS stays pure white */
+.sheet-page {
+  background: #ffffff;
+  box-shadow: var(--sheet-shadow);
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 0;
+  scroll-margin-top: 20px;
+}
+.canvas-scroll.is-fit-single .sheet-page,
+.canvas-scroll > .sheet-page:only-child {
+  margin: auto;
+}
+.sheet-page svg {
+  display: block;
+}
+
+/* ==========================================================================
+   Modals (Unified 4-Format Download + Bonus Promo Footer + Fonts + Confirm)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top, 12px)) max(12px, env(safe-area-inset-right, 12px)) max(12px, env(safe-area-inset-bottom, 12px)) max(12px, env(safe-area-inset-left, 12px));
+  z-index: 200;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 14px;
+  box-shadow: var(--modal-shadow);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-confirm {
+  max-width: 400px;
+}
+
+.modal-head {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+
+.modal-head h2 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.modal-close:hover {
+  background: var(--surface-hover);
+}
+
+.modal-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scope-banner {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue-dark);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.option-card {
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--surface-2);
+}
+
+.option-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.option-card h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mini-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.mini-badge.zip {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue-dark);
+}
+
+.option-card p {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  line-height: 1.48;
+}
+
+.option-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* Bonus Conversion Footer inside Download Modal */
+.modal-promo-footer {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-promo-text {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  line-height: 1.38;
+  min-width: 0;
+  flex: 1;
+}
+
+.modal-promo-text strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.modal-promo-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.modal-promo-links .promo-btn {
+  height: 29px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+/* Fonts List & Status Notes */
+.font-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.font-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+}
+.font-item a {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue-dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.font-item a:hover {
+  text-decoration: underline;
+}
+
+.status-note {
+  font-size: 11.5px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  line-height: 1.45;
+}
+.status-note.error {
+  background: var(--rose-bg);
+  border-color: var(--rose-border);
+  color: var(--rose);
+}
+
+.confirm-msg {
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.55;
+}
+.confirm-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.48;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue-dark);
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   Top-Center Toast Notification
+   ========================================================================== */
+.toast {
+  position: fixed;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: #18181b;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 300;
+  max-width: 92vw;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.toast.warn {
+  background: #92400e;
+  color: #fffbeb;
+  border-color: #f59e0b;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   1) <= 1340px Narrow Desktop Split Window
+   2) <= 960px  Mobile — Full-Width Envelope-Flap Layered Preview Sheet
+   ========================================================================== */
+@media (max-width: 1340px) {
+  .zoom-tag {
+    display: none;
+  }
+  .page-info {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 1140px) {
+  :root {
+    --sidebar-w: 382px;
+  }
+  .toolbar-center .page-info {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .app {
+    display: block;
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: 100%;
+    border-right: none;
+  }
+
+  /* Breathing room above the taller peeking envelope flap at bottom */
+  .controls {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ------------------------------------------------------------------
+     Mobile Edit Mode: Trapezoidal Folder-Flap Tab Peeking at Bottom
+     Slanted sides flare flush to left: 0 / right: 0 — seamless one-body feel!
+     ------------------------------------------------------------------ */
+  .mobile-preview-dock {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .mobile-flap-trigger {
+    pointer-events: auto;
+    width: 100%;
+    min-height: calc(74px + env(safe-area-inset-bottom, 0px));
+    padding: 16px 28px calc(14px + env(safe-area-inset-bottom, 0px));
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+    isolation: isolate;
+    transition: transform 0.16s ease;
+  }
+
+  /* Flush-to-edge Crisp Upright Trapezoid Folder Silhouette */
+  .mobile-flap-trigger::before {
+    content: "";
+    position: absolute;
+    inset: -3px 0 0 0;
+    z-index: -1;
+    border-radius: 16px 16px 0 0;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-bottom: none;
+    box-shadow: var(--flap-shadow-up);
+    transform: perspective(180px) rotateX(14deg);
+    transform-origin: bottom center;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  [data-theme="dark"] .mobile-flap-trigger::before {
+    background: #232328;
+    border-color: var(--border-strong);
+  }
+
+  .mobile-flap-trigger:active {
+    transform: translateY(-2px);
+  }
+
+  .mobile-flap-trigger:active::before {
+    border-color: var(--blue-border);
+  }
+
+  .mobile-flap-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .mobile-flap-label svg {
+    width: 20px;
+    height: 20px;
+    color: var(--blue);
+  }
+
+  /* Dimming + Soft Blur Scrim over Sidebar & Peeking Brand when Preview Sheet is Open
+     (Auto-injected by MicroShell; tapping scrim closes Preview Sheet cleanly!) */
+  .mobile-preview-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(2.5px);
+    -webkit-backdrop-filter: blur(2.5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  [data-theme="dark"] .mobile-preview-scrim {
+    background: rgba(0, 0, 0, 0.48);
+  }
+
+  .app[data-mobile-preview="open"] .mobile-preview-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ------------------------------------------------------------------
+     Mobile Preview Mode: Seamless One-Body Trapezoid Folder Sheet
+     Flap + Zoom Toolbar share ONE continuous surface with zero seam,
+     diagonal sides meeting left: 0 / right: 0 cleanly, casting 1 shadow below.
+     ------------------------------------------------------------------ */
+  .workspace {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: var(--mobile-peek-top);
+    height: auto;
+    z-index: 120;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transform: translateY(108%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  .app[data-mobile-preview="open"] .workspace {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Top Flap of Unified Folder Header ("⌄ / Back to Edit") — zero bottom shadow bleed */
+  .mobile-sheet-flap-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 62px;
+    padding: 15px 28px 6px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+    isolation: isolate;
+    clip-path: inset(-40px 0 0 0);
+  }
+
+  .mobile-sheet-flap-bar::before {
+    content: "";
+    position: absolute;
+    inset: -3px 0 0 0;
+    z-index: -1;
+    border-radius: 16px 16px 0 0;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-bottom: none;
+    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.14);
+    transform: perspective(180px) rotateX(14deg);
+    transform-origin: bottom center;
+  }
+
+  [data-theme="dark"] .mobile-sheet-flap-bar::before {
+    background: #232328;
+    box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.48);
+  }
+
+  .mobile-sheet-flap-bar .flap-edit-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .mobile-sheet-flap-bar .flap-edit-row svg {
+    width: 20px;
+    height: 20px;
+    color: var(--blue);
+  }
+
+  /* Solid folder body below the unified header */
+  .workspace .canvas-scroll {
+    background: var(--workspace-bg);
+  }
+
+  /* Lower Half of Unified Folder Header: NO box-shadow on element itself
+     (eliminates 0.5px HiDPI top blur seam); downward shadow rendered strictly below top:100% */
+  .workspace .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    margin-top: -2px;
+    padding: 6px 12px 10px;
+    background: var(--surface);
+    backdrop-filter: none;
+    border-top: none;
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: none;
+    overflow: visible;
+    position: relative;
+    z-index: 12;
+  }
+
+  .workspace .toolbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 14px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(24, 24, 27, 0.14) 0%,
+      rgba(24, 24, 27, 0.05) 45%,
+      transparent 100%
+    );
+  }
+
+  [data-theme="dark"] .workspace .toolbar {
+    background: #232328;
+  }
+
+  [data-theme="dark"] .workspace .toolbar::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.48) 0%,
+      rgba(0, 0, 0, 0.18) 45%,
+      transparent 100%
+    );
+  }
+  .workspace .toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Move Reset/Save/Load and Download out of top zoom tier on mobile -> bottom bar! */
+  .workspace .toolbar-left,
+  .workspace .toolbar-right .divider-v,
+  .workspace .toolbar-right #btnOpenDownload {
+    display: none;
+  }
+
+  .workspace .toolbar-center {
+    display: flex;
+    justify-content: flex-start;
+    flex: 0 1 auto;
+  }
+  .workspace .toolbar-center .page-info {
+    display: none;
+  }
+
+  .workspace .toolbar-right {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  /* Bottom Bar inside Lifted Preview Sheet: Reset/Save/Load + Prominent Download */
+  .mobile-preview-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.10);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .mobile-footer-utils {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .mobile-footer-download {
+    flex: 1;
+    height: 38px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Touch-friendly minimum targets */
+  .seg button {
+    min-height: 36px;
+    font-size: 11.5px;
+  }
+  .step-btn {
+    width: 38px;
+    min-height: 36px;
+  }
+  .btn {
+    min-height: 36px;
+  }
+  .promo-btn {
+    height: 34px;
+    font-size: 12px;
+  }
+  .toast {
+    top: 56px;
+  }
+}
+
+/* Ultra-short mobile viewports (e.g., landscape phone): use full height */
+@media (max-width: 960px) and (max-height: 560px) {
+  :root {
+    --mobile-peek-top: 10px;
+  }
+}
+
+/* ==========================================================================
+   Unified Hybrid Picker (PC Custom Dropdown / Mobile Bottom Sheet)
+   ========================================================================== */
+.micro-picker {
+  position: relative;
+  width: 100%;
+}
+
+.micro-picker-trigger {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-input);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+}
+.micro-picker-trigger:hover {
+  background: var(--surface-hover);
+  border-color: var(--text-muted);
+}
+.micro-picker-trigger:active {
+  transform: scale(0.99);
+}
+.micro-picker.open .micro-picker-trigger {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue-soft);
+}
+
+.micro-picker-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.micro-picker-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.micro-picker-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.micro-picker-chev {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+.micro-picker.open .micro-picker-chev {
+  transform: rotate(180deg);
+  color: var(--blue);
+}
+
+.micro-picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: none;
+  background: transparent;
+}
+.micro-picker-backdrop.open {
+  display: block;
+}
+
+.micro-picker-sheet {
+  position: fixed;
+  z-index: 220;
+  display: none;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--modal-shadow);
+  overflow: hidden;
+  max-height: 340px;
+}
+.micro-picker-sheet.open {
+  display: flex;
+}
+
+.micro-picker-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  margin: 8px auto 0;
+  display: none;
+  flex-shrink: 0;
+}
+.micro-picker-sheet-head {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.micro-picker-sheet-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.micro-picker-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.micro-picker-opt {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.micro-picker-opt:hover {
+  background: var(--row-hover);
+}
+.micro-picker-opt:active {
+  background: var(--surface-hover);
+}
+.micro-picker-opt.active {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+.micro-picker-opt-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.micro-picker-opt-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.micro-picker-opt.active .micro-picker-opt-title {
+  color: var(--blue-dark);
+}
+.micro-picker-opt-meta {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.micro-picker-opt-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.micro-picker-opt-dim {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.micro-picker-opt-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.micro-picker-opt.active .micro-picker-opt-check {
+  opacity: 1;
+}
+
+/* Mobile Bottom Sheet Presentation (<= 960px) */
+@media (max-width: 960px) {
+  .micro-picker-trigger {
+    min-height: 38px;
+    padding: 7px 11px;
+  }
+  .micro-picker-backdrop.open {
+    background: rgba(0, 0, 0, 0.46);
+    backdrop-filter: blur(2px);
+  }
+  .micro-picker-sheet {
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-height: 76dvh;
+    border-radius: 18px 18px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 10px);
+    animation: microSheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .micro-picker-handle {
+    display: block;
+  }
+  .micro-picker-sheet-head {
+    display: flex;
+  }
+  .micro-picker-list {
+    padding: 8px 10px 12px;
+    gap: 4px;
+  }
+  .micro-picker-opt {
+    min-height: 48px;
+    padding: 10px 12px;
+  }
+  .micro-picker-opt-title {
+    font-size: 13.5px;
+  }
+  .micro-picker-opt-meta {
+    font-size: 11.5px;
+  }
+  .micro-picker-opt-dim {
+    font-size: 12px;
+  }
+}
+
+@keyframes microSheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

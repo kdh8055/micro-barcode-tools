@@ -1,158 +1,646 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="google-site-verification" content="hgCeyUtpAJscBs4iMAGOwGsks7_qC5PuYllgiBPliyA" />
-  <title>Free Barcode &amp; Product Label Generator (PNG &amp; SVG)</title>
-  <meta name="description" content="Instantly generate print-ready CODE128, EAN-13, UPC, and CODE39 barcodes and product labels with SKU text. Free PNG and SVG download in your browser." />
-  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #eef1f5; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
-    h1 { font-size: 28px; margin: 0 0 8px; }
-    .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
-    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
-    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
-    label { display: block; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
-    input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
-    .btn-row { display: flex; gap: 10px; margin-top: 16px; }
-    button { flex: 1; padding: 12px; border: 0; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn-svg { background: #38bdf8; color: #05131c; }
-    .btn-png { background: #22c55e; color: #051a0d; }
-    .preview-box { background: #fff; border-radius: 10px; padding: 28px 16px; text-align: center; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .preview-title { color: #111; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-    .preview-price { color: #333; font-size: 13px; margin-top: 2px; }
-    .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
-  </style>
+  <title>Barcode &amp; Product Label Generator — Micro Studio</title>
+  <meta name="description" content="Free print-ready CODE128, EAN-13, UPC-A, EAN-8, CODE39, ITF-14 &amp; Codabar barcode and product label generator. Single thermal labels, Avery/A4 multi-up sheets, batch SKU sequence, 1:1 Vector PDF, 300dpi JPG, Editable &amp; Outline SVG." />
+
+  <!-- Google Fonts: Inter, Noto Sans, Noto Serif, Roboto Mono + CJK UI/Label support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;600;700&family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Micro Studio UI v2.7 Core + Tool Styles (cache-busted) -->
+  <link rel="stylesheet" href="css/micro-core.css?v=2.7" />
+  <link rel="stylesheet" href="css/tool.css?v=2.7" />
+
+  <!-- Export Libraries: jsPDF, JSZip, opentype.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js" defer></script>
+
+  <!-- App Scripts (ordered, cache-busted) -->
+  <script src="js/micro-shell.js?v=2.7" defer></script>
+  <script src="js/data.js?v=2.7" defer></script>
+  <script src="js/engine.js?v=2.7" defer></script>
+  <script src="js/export.js?v=2.7" defer></script>
+  <script src="js/app.js?v=2.7" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Barcode &amp; Product Label Generator</h1>
-    <p class="sub">Generate print-ready barcodes for Etsy, Amazon, Shopify, and retail packaging. 100% browser-based — no uploads required.</p>
-
-    <div class="grid">
-      <div class="card">
-        <label for="format">Barcode Format</label>
-        <select id="format">
-          <option value="CODE128">CODE128 (SKU / General)</option>
-          <option value="EAN13">EAN-13 (Global Retail)</option>
-          <option value="UPC">UPC-A (US/Canada Retail)</option>
-          <option value="CODE39">CODE39 (Inventory / Warehouse)</option>
-        </select>
-
-        <label for="code">Barcode Value / SKU</label>
-        <input id="code" type="text" value="SKU-2026-001" />
-
-        <label for="labelTitle">Product Name (Optional)</label>
-        <input id="labelTitle" type="text" value="Handmade Soy Candle 8oz" />
-
-        <label for="labelPrice">Price / Note (Optional)</label>
-        <input id="labelPrice" type="text" value="$18.00" />
-
-        <label for="height">Bar Height (px)</label>
-        <input id="height" type="number" value="80" min="30" max="180" />
-
-        <div class="btn-row">
-          <button class="btn-svg" id="dlSvg">Download SVG</button>
-          <button class="btn-png" id="dlPng">Download PNG</button>
+  <div class="app" id="appRoot" data-ui-mode="basic">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <!-- 1. Micro Studio Brand Header -->
+      <div class="brand">
+        <div class="brand-top-row">
+          <div class="brand-studio">
+            <svg class="brand-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+            <span class="brand-studio-name">Micro Studio</span>
+          </div>
+          <div class="brand-right">
+            <div class="lang-bar" id="langBar" aria-label="UI Language">
+              <button type="button" class="lang-btn active" data-lang="en" title="English">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><g fill="#b91c1c"><rect y="0" width="18" height="1.2"/><rect y="2.4" width="18" height="1.2"/><rect y="4.8" width="18" height="1.2"/><rect y="7.2" width="18" height="1.2"/><rect y="9.6" width="18" height="1.2"/></g><rect width="8" height="6.4" fill="#1e3a8a"/><g fill="#fff"><circle cx="2" cy="1.8" r=".55"/><circle cx="4" cy="1.8" r=".55"/><circle cx="6" cy="1.8" r=".55"/><circle cx="3" cy="3.2" r=".55"/><circle cx="5" cy="3.2" r=".55"/><circle cx="2" cy="4.6" r=".55"/><circle cx="4" cy="4.6" r=".55"/><circle cx="6" cy="4.6" r=".55"/></g></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="ko" title="한국어">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="2.7" fill="#dc2626"/><path d="M9 6 A1.35 1.35 0 0 1 6.3 6 A2.7 2.7 0 0 0 11.7 6 A1.35 1.35 0 0 0 9 6 Z" fill="#1d4ed8"/><path d="M6.3 6 A2.7 2.7 0 0 0 11.7 6 A1.35 1.35 0 0 1 9 6 A1.35 1.35 0 0 0 6.3 6 Z" fill="#1d4ed8"/><g stroke="#111827" stroke-width="0.65"><line x1="3.4" y1="3.4" x2="5.1" y2="2.0"/><line x1="3.9" y1="4.0" x2="5.6" y2="2.6"/><line x1="12.9" y1="2.0" x2="14.6" y2="3.4"/><line x1="12.4" y1="2.6" x2="14.1" y2="4.0"/><line x1="3.4" y1="8.6" x2="5.1" y2="10.0"/><line x1="3.9" y1="8.0" x2="5.6" y2="9.4"/><line x1="12.9" y1="10.0" x2="14.6" y2="8.6"/><line x1="12.4" y1="9.4" x2="14.1" y2="8.0"/></g></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="ja" title="日本語">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="3.2" fill="#dc2626"/></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="zh" title="中文">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#dc2626"/><polygon points="4.1,1.6 4.7,3.4 6.5,3.4 5.0,4.5 5.6,6.3 4.1,5.2 2.6,6.3 3.2,4.5 1.7,3.4 3.5,3.4" fill="#facc15"/><g fill="#facc15"><circle cx="7.8" cy="2.1" r=".5"/><circle cx="9.0" cy="3.3" r=".5"/><circle cx="9.0" cy="5.0" r=".5"/><circle cx="7.8" cy="6.1" r=".5"/></g></svg>
+              </button>
+            </div>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <button type="button" class="theme-btn" id="btnThemeToggle" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+              <svg class="icon-moon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 11.1A6.5 6.5 0 0 1 6.9 3.2a6.5 6.5 0 1 0 7.9 7.9Z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9 13 5M5 13l-1.1 1.1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="brand-title-block">
+          <h1 data-i18n="toolTitle">Barcode &amp; Product Label</h1>
+          <div class="brand-sub" data-i18n="brandSub">7 Symbologies · Thermal &amp; Sheet · PDF / JPG / SVG</div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="preview-box" id="labelCard">
-          <div class="preview-title" id="pvTitle">Handmade Soy Candle 8oz</div>
-          <svg id="barcode"></svg>
-          <div class="preview-price" id="pvPrice">$18.00</div>
+      <!-- 2. Title-Below Compact Promo Strip (Preserved Live Gumroad URL) -->
+      <div class="gumroad-promo">
+        <div class="promo-hook">
+          <strong data-i18n="promoHook">Need 60 Pro Retail &amp; FBA Labels?</strong>
+          <span class="promo-tag" data-i18n="promoTag">200 Files · SVG · PDF · A4/Letter</span>
         </div>
-        <p id="err" style="color:#f87171;font-size:12px;text-align:center;margin:10px 0 0;"></p>
+        <div class="promo-actions">
+          <a href="https://kdhorizon20.gumroad.com/l/mqvgdg" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-gumroad" data-i18n="btnGumroad">Master Pack · $4.99 →</a>
+          <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-paypal" data-i18n="btnPaypal">PayPal ♥</a>
+        </div>
       </div>
+
+      <!-- 3. Chrome / Folder-Flap Mode Tabs -->
+      <div class="mode-tabs" id="modeTabs" role="tablist">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-val="basic" data-i18n="modeBasic">Basic Mode</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-val="detail" data-i18n="modeDetail">Detail Mode</button>
+      </div>
+
+      <!-- 4. Scrollable Controls (Logical Order: Size -> Style -> Content -> Batch) -->
+      <div class="controls">
+        <!-- Live Scanability Telemetry Strip -->
+        <div class="scan-strip" id="scanStrip" role="status">
+          <span class="scan-strip-left">
+            <span class="scan-dot" aria-hidden="true"></span>
+            <span class="scan-msg" id="scanMsg">Scannable</span>
+          </span>
+          <span class="scan-metrics" id="scanMetrics">X=0.33mm · QZ 3.5mm</span>
+        </div>
+
+        <!-- SECTION 1: PRESET & OUTPUT SIZE (Sheet picker right below Output Mode!) -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="sec1">1. Preset &amp; Output Size</span>
+          </div>
+          <div class="micro-picker">
+            <button type="button" class="micro-picker-trigger" id="btnPresetPicker" aria-haspopup="listbox" aria-expanded="false">
+              <span class="micro-picker-main">
+                <span class="micro-picker-val">Etsy / Handmade Product</span>
+                <span class="micro-picker-sub">50×30mm</span>
+              </span>
+              <svg class="micro-picker-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+          </div>
+          <div class="row">
+            <div class="field" style="flex:1.45;">
+              <label data-i18n="lblOutputMode">Output Mode</label>
+              <div class="seg" id="segOutputMode">
+                <button type="button" data-val="single" class="active" data-i18n="optSingle">Single Label</button>
+                <button type="button" data-val="sheet" data-i18n="optSheet">Sticker Sheet</button>
+              </div>
+            </div>
+            <div class="field" style="flex:0.85;">
+              <label data-i18n="lblUnit">Unit</label>
+              <div class="seg" id="segUnit">
+                <button type="button" data-val="mm" class="active">mm</button>
+                <button type="button" data-val="in">in</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single Label Dimensions (Immediately below Output Mode) -->
+          <div id="singleSizeControls">
+            <div class="chip-grid cols-3 size-chips" id="sizeChips"></div>
+            <div class="dim-stack">
+              <div class="num-stepper">
+                <label class="dim-prefix-wrap" for="numLabelW">
+                  <span class="dim-prefix"><span class="dim-axis">W</span><span data-i18n="lblWidth">Width</span></span>
+                  <input type="number" id="numLabelW" min="20" max="180" step="1" value="50" />
+                  <span class="num-unit unit-dyn">mm</span>
+                </label>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Width">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase Width">+</button>
+              </div>
+              <div class="num-stepper">
+                <label class="dim-prefix-wrap" for="numLabelH">
+                  <span class="dim-prefix"><span class="dim-axis">H</span><span data-i18n="lblHeight">Height</span></span>
+                  <input type="number" id="numLabelH" min="12" max="120" step="1" value="30" />
+                  <span class="num-unit unit-dyn">mm</span>
+                </label>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Height">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase Height">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticker Sheet Format Picker (Immediately below Output Mode!) -->
+          <div id="sheetControls" hidden>
+            <div class="field">
+              <label data-i18n="lblSheetTpl">Sticker Sheet Format</label>
+              <div class="micro-picker">
+                <button type="button" class="micro-picker-trigger" id="btnSheetPicker" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="micro-picker-main">
+                    <span class="micro-picker-val">Avery 5160 · 30-Up</span>
+                    <span class="micro-picker-sub">2.625×1" · Letter</span>
+                  </span>
+                  <svg class="micro-picker-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: BARCODE FORMAT, LAYOUT STYLE & FINISH -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="sec2">2. Barcode &amp; Layout Style</span>
+          </div>
+
+          <div class="field">
+            <label data-i18n="lblFormat">Barcode Format</label>
+            <div class="micro-picker">
+              <button type="button" class="micro-picker-trigger" id="btnFormatPicker" aria-haspopup="listbox" aria-expanded="false">
+                <span class="micro-picker-main">
+                  <span class="micro-picker-val">CODE 128</span>
+                  <span class="micro-picker-sub"></span>
+                </span>
+                <svg class="micro-picker-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Pictorial Label Layout Cards -->
+          <div class="field">
+            <label data-i18n="lblLayout">Label Layout</label>
+            <div class="layout-grid-4" id="layoutGrid">
+              <button type="button" class="layout-card active" data-val="stacked" aria-pressed="true">
+                <svg viewBox="0 0 44 30" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="42" height="28" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+                  <rect x="11" y="4.5" width="22" height="2.4" rx="1" fill="currentColor" opacity="0.85"/>
+                  <g fill="currentColor" opacity="0.9">
+                    <rect x="9" y="10" width="1.6" height="10"/><rect x="12" y="10" width="1" height="10"/><rect x="14.5" y="10" width="2.2" height="10"/><rect x="18" y="10" width="1.2" height="10"/><rect x="20.5" y="10" width="2" height="10"/><rect x="24" y="10" width="1.2" height="10"/><rect x="26.5" y="10" width="2.2" height="10"/><rect x="30" y="10" width="1.2" height="10"/><rect x="32.5" y="10" width="2.5" height="10"/>
+                  </g>
+                  <rect x="16" y="23" width="12" height="2.2" rx="1" fill="currentColor" opacity="0.7"/>
+                </svg>
+                <span class="layout-card-label" data-i18n="layStacked">Stacked</span>
+              </button>
+              <button type="button" class="layout-card" data-val="retail" aria-pressed="false">
+                <svg viewBox="0 0 44 30" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="42" height="28" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+                  <rect x="5" y="4.5" width="18" height="2.4" rx="1" fill="currentColor" opacity="0.85"/>
+                  <rect x="30" y="4.5" width="9" height="2.4" rx="1" fill="currentColor" opacity="0.95"/>
+                  <line x1="5" y1="9.5" x2="39" y2="9.5" stroke="currentColor" stroke-opacity="0.3" stroke-width="0.9"/>
+                  <g fill="currentColor" opacity="0.9">
+                    <rect x="9" y="12" width="1.8" height="10"/><rect x="12.2" y="12" width="1" height="10"/><rect x="14.8" y="12" width="2.2" height="10"/><rect x="18.2" y="12" width="1.2" height="10"/><rect x="20.8" y="12" width="2" height="10"/><rect x="24.2" y="12" width="1.2" height="10"/><rect x="26.8" y="12" width="2.2" height="10"/><rect x="30.2" y="12" width="1.2" height="10"/><rect x="32.8" y="12" width="2.2" height="10"/>
+                  </g>
+                  <rect x="13" y="24.2" width="18" height="1.6" rx="0.8" fill="currentColor" opacity="0.45"/>
+                </svg>
+                <span class="layout-card-label" data-i18n="layRetail">Price Tag</span>
+              </button>
+              <button type="button" class="layout-card" data-val="fba" aria-pressed="false">
+                <svg viewBox="0 0 44 30" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="42" height="28" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+                  <g fill="currentColor" opacity="0.92">
+                    <rect x="8" y="4.5" width="1.8" height="11"/><rect x="11.2" y="4.5" width="1.1" height="11"/><rect x="13.8" y="4.5" width="2.2" height="11"/><rect x="17.2" y="4.5" width="1.2" height="11"/><rect x="19.8" y="4.5" width="2.2" height="11"/><rect x="23.5" y="4.5" width="1.2" height="11"/><rect x="26" y="4.5" width="2.2" height="11"/><rect x="29.6" y="4.5" width="1.2" height="11"/><rect x="32.2" y="4.5" width="2.8" height="11"/>
+                  </g>
+                  <rect x="9" y="18.8" width="26" height="2.2" rx="1" fill="currentColor" opacity="0.8"/>
+                  <rect x="17" y="23" width="10" height="2" rx="1" fill="currentColor" opacity="0.55"/>
+                </svg>
+                <span class="layout-card-label" data-i18n="layFba">FBA / SKU</span>
+              </button>
+              <button type="button" class="layout-card" data-val="minimal" aria-pressed="false">
+                <svg viewBox="0 0 44 30" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="42" height="28" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+                  <g fill="currentColor" opacity="0.92">
+                    <rect x="8" y="5.5" width="2" height="14.5"/><rect x="11.5" y="5.5" width="1.2" height="14.5"/><rect x="14.2" y="5.5" width="2.4" height="14.5"/><rect x="18" y="5.5" width="1.2" height="14.5"/><rect x="20.6" y="5.5" width="2.2" height="14.5"/><rect x="24.2" y="5.5" width="1.2" height="14.5"/><rect x="26.8" y="5.5" width="2.4" height="14.5"/><rect x="30.6" y="5.5" width="1.2" height="14.5"/><rect x="33.2" y="5.5" width="2.6" height="14.5"/>
+                  </g>
+                  <rect x="13" y="22.5" width="18" height="2" rx="1" fill="currentColor" opacity="0.65"/>
+                </svg>
+                <span class="layout-card-label" data-i18n="layMinimal">Code Only</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="lblFont">Label Font</label>
+            <div class="chip-grid cols-4" id="fontChips"></div>
+          </div>
+
+          <div class="field detail-only">
+            <label data-i18n="lblBarDensity">Bar Width</label>
+            <div class="seg" id="segBarDensity">
+              <button type="button" data-val="compact" data-i18n="optCompact">Compact</button>
+              <button type="button" data-val="standard" class="active" data-i18n="optStandard">Standard</button>
+              <button type="button" data-val="wide" data-i18n="optWide">Wide</button>
+            </div>
+          </div>
+
+          <div class="dim-stack detail-only">
+            <div class="num-stepper">
+              <label class="dim-prefix-wrap" for="numBarHeight">
+                <span class="dim-prefix"><span data-i18n="lblBarHeight">Bar Height</span></span>
+                <input type="number" id="numBarHeight" min="28" max="72" step="2" value="48" />
+                <span class="num-unit">%</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Bar Height">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Bar Height">+</button>
+            </div>
+            <div class="num-stepper">
+              <label class="dim-prefix-wrap" for="numQuietZone">
+                <span class="dim-prefix"><span data-i18n="lblQuietZone">Quiet Zone</span></span>
+                <input type="number" id="numQuietZone" min="1.5" max="8.0" step="0.5" value="3.0" />
+                <span class="num-unit">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Quiet Zone">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Quiet Zone">+</button>
+            </div>
+            <div class="num-stepper">
+              <label class="dim-prefix-wrap" for="numCornerR">
+                <span class="dim-prefix"><span data-i18n="lblCornerR">Corner R</span></span>
+                <input type="number" id="numCornerR" min="0" max="6.0" step="0.5" value="2.0" />
+                <span class="num-unit">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Corner Radius">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Corner Radius">+</button>
+            </div>
+          </div>
+
+          <div class="check-list">
+            <label class="check-row">
+              <input type="checkbox" id="chkHumanText" checked />
+              <span class="check-row-text" data-i18n="chkHumanText">Show Barcode Text / Digits</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chkBorder" checked />
+              <span class="check-row-text" data-i18n="chkBorder">Subtle Label Frame Border</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chkCutLine" />
+              <span class="check-row-text" data-i18n="chkCutLine">Red Die-Cut Line (#FF0000 · Cricut/Print)</span>
+            </label>
+            <label class="check-row" id="rowCalib" hidden>
+              <input type="checkbox" id="chkCalib" checked />
+              <span class="check-row-text" data-i18n="chkCalib">30mm / 1" Scale Bar &amp; 100% Print Guide</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- SECTION 3: BARCODE & LABEL CONTENT (Full-width Variant + Currency Quick Bar + Right-Aligned Price) -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="sec3">3. Barcode &amp; Label Content</span>
+          </div>
+
+          <div class="field">
+            <label for="inpCode" data-i18n="lblCode">Barcode Value / SKU</label>
+            <div class="code-input-wrap">
+              <input type="text" id="inpCode" value="SKU-2026-001" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="check-digit-note" id="checkDigitNote" hidden></div>
+          </div>
+
+          <div class="field">
+            <label for="inpTitle" data-i18n="lblTitle">Product Name</label>
+            <input type="text" id="inpTitle" value="Handmade Soy Candle 8oz" data-i18n-placeholder="phTitle" placeholder="e.g. Handmade Soy Candle 8oz" />
+          </div>
+
+          <div class="field">
+            <label for="inpSubtitle" data-i18n="lblSubtitle">Variant / Note</label>
+            <input type="text" id="inpSubtitle" value="Vanilla Cedarwood · Natural Wax" data-i18n-placeholder="phSubtitle" placeholder="e.g. Vanilla · 8oz or New" />
+          </div>
+
+          <div class="field">
+            <div class="field-head-row">
+              <label for="inpPrice" data-i18n="lblPrice">Price</label>
+              <div class="currency-bar" id="currencyBar" aria-label="Currency Symbol"></div>
+            </div>
+            <input type="text" id="inpPrice" class="price-input" value="$18.00" data-i18n-placeholder="phPrice" placeholder="e.g. $18.00" />
+          </div>
+        </section>
+
+        <!-- SECTION 4: BATCH & SEQUENCE GENERATOR (Detail Mode — Clean Dedicated Sub-Panel) -->
+        <section class="section detail-only">
+          <div class="section-head">
+            <span class="section-label" data-i18n="sec4">4. Batch &amp; Sequence Generator</span>
+          </div>
+
+          <div class="field">
+            <label data-i18n="lblBatchMode">Generation Mode</label>
+            <div class="seg" id="segBatchMode">
+              <button type="button" data-val="repeat" class="active" data-i18n="optRepeat">Repeat</button>
+              <button type="button" data-val="sequence" data-i18n="optSequence">Sequence</button>
+              <button type="button" data-val="list" data-i18n="optList">CSV List</button>
+            </div>
+          </div>
+
+          <div class="batch-panel" id="batchPanel">
+            <div class="batch-panel-head">
+              <span class="batch-panel-tag" id="batchPanelTag" data-i18n="batchTagRepeat">Same Label Repeat</span>
+              <span class="batch-count-pill" id="batchCountPill" hidden>4 / 120</span>
+            </div>
+
+            <!-- Panel A: Repeat Mode -->
+            <div id="batchRepeatBox">
+              <div id="batchRepeatSheetWrap" hidden>
+                <div class="num-stepper">
+                  <label class="dim-prefix-wrap" for="numCopies">
+                    <span class="dim-prefix" style="width:136px;"><span data-i18n="lblCopies">Copies (0 = Full)</span></span>
+                    <input type="number" id="numCopies" min="0" max="120" step="1" value="0" />
+                    <span class="num-unit">ea</span>
+                  </label>
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Copies">−</button>
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase Copies">+</button>
+                </div>
+              </div>
+              <div class="batch-repeat-note" id="batchRepeatSingleNote" data-i18n="batchTagRepeatSingle">
+                Single label mode outputs 1 label. Switch to Sticker Sheet to set sheet copies.
+              </div>
+            </div>
+
+            <!-- Panel B: Sequence Mode -->
+            <div id="batchSeqBox" class="dim-stack" hidden>
+              <div class="field">
+                <label for="inpSeqPrefix" data-i18n="lblSeqPrefix">Prefix</label>
+                <input type="text" id="inpSeqPrefix" value="SKU-2026-" spellcheck="false" />
+              </div>
+              <div class="num-stepper">
+                <label class="dim-prefix-wrap" for="numSeqStart">
+                  <span class="dim-prefix"><span data-i18n="lblSeqStart">Start #</span></span>
+                  <input type="number" id="numSeqStart" min="0" max="999999999" step="1" value="1" />
+                </label>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Start">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase Start">+</button>
+              </div>
+              <div class="num-stepper">
+                <label class="dim-prefix-wrap" for="numSeqPad">
+                  <span class="dim-prefix"><span data-i18n="lblSeqPad">Digits</span></span>
+                  <input type="number" id="numSeqPad" min="1" max="13" step="1" value="3" />
+                </label>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Digits">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase Digits">+</button>
+              </div>
+              <div class="num-stepper">
+                <label class="dim-prefix-wrap" for="numSeqCount">
+                  <span class="dim-prefix"><span data-i18n="lblSeqCount">Count</span></span>
+                  <input type="number" id="numSeqCount" min="1" max="120" step="1" value="30" />
+                  <span class="num-unit">ea</span>
+                </label>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Count">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase Count">+</button>
+              </div>
+            </div>
+
+            <!-- Panel C: Line-Numbered CSV List Mode (12호기 Gutter Style) -->
+            <div id="batchListBox" class="field" hidden>
+              <div class="field-head-row">
+                <label for="inpBatchList" data-i18n="lblBatchList">CODE, Name, Price, Note</label>
+                <button type="button" class="mini-link-btn" id="btnSampleList" data-i18n="btnSampleList">Load Sample</button>
+              </div>
+              <div class="csv-editor-shell">
+                <div class="csv-line-gutter" id="csvLineGutter" aria-hidden="true"></div>
+                <textarea id="inpBatchList" class="batch-textarea" spellcheck="false" wrap="off"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="hint" data-i18n="batchHint">Up to 120 labels. Multi-page sheets &amp; ZIP bundle automatically.</div>
+        </section>
+
+        <!-- Bottom-Center Subtle Monochrome Studio Watermark -->
+        <div class="sidebar-watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span>MICRO STUDIO</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE EDIT MODE: Full-Width Envelope-Flap Trigger -->
+    <div class="mobile-preview-dock">
+      <button type="button" class="mobile-flap-trigger" id="btnMobilePreviewOpen">
+        <span class="mobile-flap-label">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 8 5.5l5 5"/></svg>
+          <span data-i18n="btnPreview">Preview Label</span>
+        </span>
+      </button>
     </div>
 
-    <!-- Future AdSense / Gumroad slot -->
-    <div class="monetize-box">
-      <div style="font-size:15px; font-weight:700; color:#eef1f5; margin-bottom:6px;">
-        Need Bulk Label Templates? Or Support This Tool
+    <!-- RIGHT PREVIEW WORKSPACE -->
+    <main class="workspace">
+      <!-- Mobile Row 1: Envelope-Flap Back to Edit -->
+      <button type="button" class="mobile-sheet-flap-bar" id="btnMobilePreviewClose">
+        <span class="flap-edit-row">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6 8 11l5-5"/></svg>
+          <span data-i18n="btnBackEdit">Back to Edit</span>
+        </span>
+      </button>
+
+      <!-- Desktop 3-Zone Unified Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="tool-group-compact">
+            <button type="button" class="btn btn-reset" id="btnReset" data-i18n="btnReset">Reset</button>
+            <button type="button" class="btn" id="btnSaveJson" data-i18n="btnSave">Save</button>
+            <button type="button" class="btn" id="btnLoadJson" data-i18n="btnLoad">Load</button>
+            <input type="file" id="fileLoadJson" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+
+        <div class="toolbar-center">
+          <span class="page-info" id="pageInfo">50×30mm · CODE128</span>
+          <span class="toolbar-scan-badge" id="toolbarScanBadge">✓ Scannable</span>
+          <!-- 2..5 pages: direct pills -->
+          <div class="page-pills" id="pagePills" hidden></div>
+          <!-- 6+ pages: compact smart navigator (never clips!) -->
+          <div class="page-nav-compact" id="pageNavCompact" hidden>
+            <button type="button" class="page-nav-btn" id="btnPagePrev" aria-label="Previous Page">‹</button>
+            <select class="page-jump-select" id="selPageJump" aria-label="Jump to Page"></select>
+            <button type="button" class="page-nav-btn" id="btnPageNext" aria-label="Next Page">›</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="tool-group-compact">
+            <button type="button" class="btn zoom-btn active" id="btnZoomFit" title="Fit to view">Fit</button>
+            <button type="button" class="btn zoom-btn" id="btnZoom100" title="Zoom to 100%">100%</button>
+            <button type="button" class="btn icon-only" id="btnZoomOut" title="Zoom Out">−</button>
+            <button type="button" class="btn icon-only" id="btnZoomIn" title="Zoom In">+</button>
+            <span class="val-tag zoom-tag" id="zoomLabel">100%</span>
+          </div>
+          <div class="divider-v"></div>
+          <button type="button" class="btn primary" id="btnOpenDownload">
+            <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+            <span data-i18n="btnDownload">Download</span>
+          </button>
+        </div>
       </div>
-      <div style="font-size:13px; color:#9aa3b2; margin-bottom:14px;">
-        Save hours preparing Etsy, Amazon FBA, and retail product stickers with editable Adobe Illustrator (.AI) & SVG template packs.
+
+      <div class="canvas-scroll" id="canvasScroll"></div>
+
+      <!-- Mobile Bottom Action Bar -->
+      <div class="mobile-preview-footer">
+        <div class="mobile-footer-utils">
+          <button type="button" class="btn btn-reset" id="btnMobileReset" data-i18n="btnReset">Reset</button>
+          <button type="button" class="btn" id="btnMobileSave" data-i18n="btnSave">Save</button>
+          <button type="button" class="btn" id="btnMobileLoad" data-i18n="btnLoad">Load</button>
+        </div>
+        <button type="button" class="btn primary mobile-footer-download" id="btnMobileDownload">
+          <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+          <span data-i18n="btnDownload">Download</span>
+        </button>
       </div>
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <a href="https://kdhorizon20.gumroad.com/l/mqvgdg" target="_blank" rel="noopener"
-           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#ff90e8; color:#111; font-weight:700; font-size:14px; text-decoration:none;">
-          Get 30+ AI & SVG Templates ($4.99) &rarr;
-        </a>
-        <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener"
-           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#0070ba; color:#fff; font-weight:700; font-size:14px; text-decoration:none;">
-          Tip via PayPal &rarr;
-        </a>
+    </main>
+  </div>
+
+  <!-- UNIFIED 4-FORMAT DOWNLOAD MODAL + GET USED FREE FONTS + BONUS CONVERSION FOOTER -->
+  <div class="modal-backdrop" id="downloadModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+      <div class="modal-head">
+        <h2 id="dlModalTitle" data-i18n="dlModalTitle">Download Barcode Label</h2>
+        <button type="button" class="modal-close" data-close="downloadModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="scope-banner" id="dlScopeBanner"></div>
+
+        <!-- 1. PDF -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="dlPdfTitle">1. Print-Ready PDF (1:1 Vector)</h3>
+            <span class="mini-badge">Vector 1:1</span>
+          </div>
+          <p data-i18n="dlPdfDesc">True-scale crisp vector barcode bars &amp; die-cut lines. Set printer scale to "Actual Size (100%)".</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnDlPdf">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="dlPdfBtn">Download PDF</span>
+            </button>
+          </div>
+          <div class="status-note" id="pdfStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 2. JPG -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="dlJpgTitle">2. JPG Image (300dpi)</h3>
+            <span class="mini-badge" id="badgeJpg">300 DPI</span>
+          </div>
+          <p data-i18n="dlJpgDesc">High-resolution white-background label image for thermal print apps, mobile sharing, or mockups.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnDlJpg">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="dlJpgBtn">Download JPG</span>
+            </button>
+          </div>
+          <div class="status-note" id="jpgStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 3. Editable SVG + Get Used Free Fonts Button -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="svgEditTitle">3. Editable Text SVG</h3>
+            <span class="mini-badge" id="badgeSvgEdit">mm Vector</span>
+          </div>
+          <p data-i18n="svgEditDesc">True mm scale, transparent artboard, zero clip-masks. Clean grouped layers for Illustrator / Figma.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnSvgEditable">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="svgEditBtn">Download Editable SVG</span>
+            </button>
+            <button type="button" class="btn" id="btnGetFonts" data-i18n="btnGetFonts">Get Used Free Fonts</button>
+          </div>
+          <div class="status-note" id="svgEditStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 4. Outline Path SVG -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="svgOutlineTitle">4. Outline Path SVG (Zero Missing Fonts)</h3>
+            <span class="mini-badge" id="badgeSvgOut">100% Vector</span>
+          </div>
+          <p data-i18n="svgOutlineDesc">All text &amp; digits converted to pure vector paths — opens identically in Illustrator, Cricut &amp; print shops.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnSvgOutline">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="svgOutlineBtn">Download Outline SVG</span>
+            </button>
+          </div>
+          <div class="status-note" id="svgOutlineStatus" style="display:none;"></div>
+        </div>
+
+        <!-- Bonus Conversion Footer (Preserved Live Gumroad URL) -->
+        <div class="modal-promo-footer">
+          <div class="modal-promo-text">
+            <strong data-i18n="modalPromoTitle">Want 60 Ready-Made Retail &amp; FBA Label Templates?</strong><br />
+            <span data-i18n="modalPromoSub">200 Vector Files · Clean SVG · Red Die-Cut SVG · Thermal &amp; A4/Letter PDFs</span>
+          </div>
+          <div class="modal-promo-links">
+            <a href="https://kdhorizon20.gumroad.com/l/mqvgdg" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-gumroad" data-i18n="modalPromoBtn">Master Pack →</a>
+            <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-paypal" data-i18n="btnPaypal">PayPal ♥</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <script>
-    const fmtEl = document.getElementById("format");
-    const codeEl = document.getElementById("code");
-    const titleEl = document.getElementById("labelTitle");
-    const priceEl = document.getElementById("labelPrice");
-    const hEl = document.getElementById("height");
-    const pvTitle = document.getElementById("pvTitle");
-    const pvPrice = document.getElementById("pvPrice");
-    const errEl = document.getElementById("err");
+  <!-- USED FREE FONTS MODAL -->
+  <div class="modal-backdrop" id="fontsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fontsModalTitle">
+      <div class="modal-head">
+        <h2 id="fontsModalTitle" data-i18n="fontsModalTitle">Get Used Free Google Fonts</h2>
+        <button type="button" class="modal-close" data-close="fontsModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-msg" data-i18n="fontsModalHint" style="margin-bottom:10px;">Install these free fonts on your computer so Editable SVG files look 100% identical in Illustrator or Figma.</p>
+        <div class="fonts-group-label" data-i18n="fontsUsedLabel">Used in Current Label</div>
+        <div class="font-list" id="fontsUsedList"></div>
+        <div class="fonts-group-label" data-i18n="fontsAllLabel">All Built-in Free Fonts</div>
+        <div class="font-list" id="fontsAllList"></div>
+      </div>
+    </div>
+  </div>
 
-    function render() {
-      errEl.textContent = "";
-      pvTitle.textContent = titleEl.value;
-      pvPrice.textContent = priceEl.value;
-      try {
-        JsBarcode("#barcode", codeEl.value.trim() || "0", {
-          format: fmtEl.value,
-          lineColor: "#000000",
-          background: "#ffffff",
-          width: 2,
-          height: Number(hEl.value) || 80,
-          displayValue: true,
-          fontSize: 14,
-          margin: 10
-        });
-      } catch (e) {
-        errEl.textContent = "Invalid value for " + fmtEl.value + " format. (Tip: EAN-13 needs 12-13 digits, UPC needs 11-12 digits)";
-      }
-    }
+  <!-- CUSTOM CONFIRM MODAL -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <h2 id="confirmTitle">Notice</h2>
+        <button type="button" class="modal-close" id="btnConfirmClose">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-msg" id="confirmMessage"></p>
+        <p class="confirm-note" id="confirmNote" style="display:none;"></p>
+        <div class="confirm-actions">
+          <button type="button" class="btn" id="btnConfirmCancel">Cancel</button>
+          <button type="button" class="btn primary" id="btnConfirmOk">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    [fmtEl, codeEl, titleEl, priceEl, hEl].forEach(el => el.addEventListener("input", render));
-    render();
-
-    document.getElementById("dlSvg").addEventListener("click", () => {
-      const svg = document.getElementById("barcode").outerHTML;
-      const blob = new Blob([svg], { type: "image/svg+xml" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = (codeEl.value.trim() || "barcode") + ".svg";
-      a.click();
-    });
-
-    document.getElementById("dlPng").addEventListener("click", () => {
-      const svgEl = document.getElementById("barcode");
-      const svgData = new XMLSerializer().serializeToString(svgEl);
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = img.width;
-        canvas.height = img.height;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0);
-        const a = document.createElement("a");
-        a.href = canvas.toDataURL("image/png");
-        a.download = (codeEl.value.trim() || "barcode") + ".png";
-        a.click();
-      };
-      img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
-    });
-  </script>
+  <div class="toast" id="toast"></div>
 </body>
 </html>
