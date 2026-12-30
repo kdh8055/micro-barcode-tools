@@ -8,7 +8,7 @@
 
   const {
     CONSTANTS, CURRENCIES, DEFAULT_STATE, PRESETS, BARCODE_FORMATS,
-    SINGLE_SIZES, SHEET_TEMPLATES, LABEL_FONTS, FONT_META, I18N
+    SINGLE_SIZES, SINGLE_SIZES_BY_UNIT, SHEET_TEMPLATES, LABEL_FONTS, FONT_META, I18N
   } = window.BC;
   const {
     buildDocument, serializePageSvg, encodeBarcode,
@@ -316,14 +316,17 @@
   function buildSingleSizeChips() {
     const wrap = document.getElementById('sizeChips');
     if (!wrap) return;
+    const list = (SINGLE_SIZES_BY_UNIT && SINGLE_SIZES_BY_UNIT[state.unit]) || SINGLE_SIZES;
     wrap.innerHTML = '';
-    SINGLE_SIZES.forEach(sz => {
+    list.forEach(sz => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip';
       btn.dataset.w = String(sz.w);
       btn.dataset.h = String(sz.h);
-      btn.title = `${sz.desc} (${sz.w}×${sz.h}mm)`;
+      btn.title = state.unit === 'in'
+        ? `${sz.desc} (${sz.label})`
+        : `${sz.desc} (${sz.w}×${sz.h}mm)`;
       btn.textContent = sz.label;
       btn.addEventListener('click', () => {
         state.labelW = sz.w;
@@ -335,6 +338,7 @@
       });
       wrap.appendChild(btn);
     });
+    syncChipHighlights();
   }
 
   function buildFontChips() {
@@ -501,6 +505,7 @@
     setChk('chkCalib', state.showCalib);
 
     syncNumericInputs();
+    buildSingleSizeChips();
     syncChipHighlights();
     syncVisibility();
     updateCsvGutter();
@@ -766,6 +771,7 @@
     wireSeg('segUnit', (val) => {
       state.unit = val;
       syncNumericInputs();
+      buildSingleSizeChips();
       refreshPickers();
       updateTelemetry(currentDoc);
       saveState();
@@ -986,14 +992,16 @@
     const btnFonts = document.getElementById('btnGetFonts');
     if (btnFonts) btnFonts.addEventListener('click', openFontsModal);
 
-    // 4-Format Download Buttons
+    // 4-Format Download Buttons (12호기 style ✓ status + toast)
     const btnPdf = document.getElementById('btnDlPdf');
     if (btnPdf) {
       btnPdf.addEventListener('click', async () => {
         btnPdf.disabled = true;
         try {
           await exporter.exportPdf(currentDoc, state, (m) => showStatus('pdfStatus', m));
-          showStatus('pdfStatus', t('dlNotePdf'));
+          const msg = t('dlNotePdf');
+          showStatus('pdfStatus', `✓ ${msg}`);
+          window.MicroShell.toast(msg);
         } catch (err) {
           showStatus('pdfStatus', err.message || 'PDF export failed');
         } finally {
@@ -1008,7 +1016,9 @@
         btnJpg.disabled = true;
         try {
           const cnt = await exporter.exportJpg(currentDoc, state, (m) => showStatus('jpgStatus', m));
-          showStatus('jpgStatus', t('dlNoteJpg').replace('{n}', cnt));
+          const msg = t('dlNoteJpg').replace('{n}', cnt);
+          showStatus('jpgStatus', `✓ ${msg}`);
+          window.MicroShell.toast(msg);
         } catch (err) {
           showStatus('jpgStatus', err.message || 'JPG export failed');
         } finally {
@@ -1024,7 +1034,9 @@
         try {
           const cnt = await exporter.exportEditableSvg(currentDoc, state);
           const unitTag = state.unit === 'in' ? 'in' : 'mm';
-          showStatus('svgEditStatus', t('dlNoteSvgEdit').replace('{n}', cnt).replace('{unit}', unitTag));
+          const msg = t('dlNoteSvgEdit').replace('{n}', cnt).replace('{unit}', unitTag);
+          showStatus('svgEditStatus', `✓ ${msg}`);
+          window.MicroShell.toast(msg);
         } catch (err) {
           showStatus('svgEditStatus', err.message || 'SVG export failed');
         } finally {
@@ -1039,7 +1051,9 @@
         btnSvgO.disabled = true;
         try {
           const cnt = await exporter.exportOutlineSvg(currentDoc, state, (m) => showStatus('svgOutlineStatus', m));
-          showStatus('svgOutlineStatus', t('dlNoteSvgOut').replace('{n}', cnt));
+          const msg = t('dlNoteSvgOut').replace('{n}', cnt);
+          showStatus('svgOutlineStatus', `✓ ${msg}`);
+          window.MicroShell.toast(msg);
         } catch (err) {
           showStatus('svgOutlineStatus', err.message || 'Outline SVG export failed');
         } finally {

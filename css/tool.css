@@ -8,13 +8,11 @@
   display: none !important;
 }
 
-/* Unit segment: give "in (inch)" comfortable horizontal room without wrapping */
-.seg-unit > button[data-val="mm"] {
-  flex: 0.72;
-}
-.seg-unit > button[data-val="in"] {
-  flex: 1.38;
+/* Unit segment: keep equal 50/50 cells so text stays dead-centered inside .seg-thumb */
+.seg-unit > button {
   white-space: nowrap;
+  padding-left: 4px;
+  padding-right: 4px;
 }
 
 /* 1. Live Scanability & Check-Digit Telemetry Strip */

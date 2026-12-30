@@ -122,15 +122,26 @@
     { id: 'CODABAR', label: 'Codabar',  metaKey: 'fmtMetaCodabar', reqKey: 'fmtReqCodabar',  sample: 'A123456789A',    seq: { prefix: 'A202600',   start: 101,  pad: 3 } }
   ];
 
-  /* Real-World Thermal / Single Label Size Chips */
-  BC.SINGLE_SIZES = [
-    { id: '50x25',   label: '50×25',       w: 50,    h: 25,    desc: 'Thermal Standard' },
-    { id: '50x30',   label: '50×30',       w: 50,    h: 30,    desc: 'Retail Sticker' },
-    { id: '2x1in',   label: '2×1"',        w: 50.8,  h: 25.4,  desc: 'FBA / Rollo 2×1"' },
-    { id: '225x125', label: '2.25×1.25"',  w: 57.15, h: 31.75, desc: 'Dymo / Shopify' },
-    { id: '60x40',   label: '60×40',       w: 60,    h: 40,    desc: 'Coffee / Bakery' },
-    { id: '40x20',   label: '40×20',       w: 40,    h: 20,    desc: 'Jewelry / Mini' }
-  ];
+  /* Real-World Thermal / Single Label Size Chips (Unit-Aware: 6 Metric + 6 US Inch Standards) */
+  BC.SINGLE_SIZES_BY_UNIT = {
+    mm: [
+      { id: '40x20',  label: '40×20',   w: 40,  h: 20, desc: 'Jewelry / Mini' },
+      { id: '50x25',  label: '50×25',   w: 50,  h: 25, desc: 'Thermal Standard' },
+      { id: '50x30',  label: '50×30',   w: 50,  h: 30, desc: 'Retail Sticker' },
+      { id: '60x30',  label: '60×30',   w: 60,  h: 30, desc: 'Warehouse / Asset' },
+      { id: '60x40',  label: '60×40',   w: 60,  h: 40, desc: 'Coffee / Bakery' },
+      { id: '100x50', label: '100×50',  w: 100, h: 50, desc: 'Carton / Shipping' }
+    ],
+    in: [
+      { id: '15x1in',    label: '1.5×1"',     w: 38.1,   h: 25.4,  desc: 'Mini / Jewelry' },
+      { id: '2x1in',     label: '2×1"',       w: 50.8,   h: 25.4,  desc: 'Amazon FBA / Rollo' },
+      { id: '225x125in', label: '2.25×1.25"', w: 57.15,  h: 31.75, desc: 'Dymo 30334 / Shopify' },
+      { id: '2625x1in',  label: '2.625×1"',   w: 66.675, h: 25.4,  desc: 'Avery 5160 / FBA' },
+      { id: '3x2in',     label: '3×2"',       w: 76.2,   h: 50.8,  desc: 'Retail / Shipping' },
+      { id: '4x2in',     label: '4×2"',       w: 101.6,  h: 50.8,  desc: 'Carton / Zebra 4×2"' }
+    ]
+  };
+  BC.SINGLE_SIZES = BC.SINGLE_SIZES_BY_UNIT.mm;
 
   /* Industry Standard Multi-Up Sticker Sheets (A4 & US Letter) */
   BC.SHEET_TEMPLATES = [
@@ -446,10 +457,10 @@
       toastLoadErr: 'Invalid project JSON file',
       toastSampleLoaded: 'Sample CSV batch loaded',
       toastFormatAdapted: 'Auto-adapted codes to {fmt} format',
-      dlNotePdf: 'PDF saved · Print at 100% scale.',
-      dlNoteJpg: 'JPG saved ({n}).',
-      dlNoteSvgEdit: 'Editable SVG ({unit}) saved ({n}).',
-      dlNoteSvgOut: 'Outline SVG saved ({n}).'
+      dlNotePdf: 'PDF saved (1:1 vector). Print at 100% scale.',
+      dlNoteJpg: 'JPG downloaded ({n}p)',
+      dlNoteSvgEdit: 'Editable SVG ({unit}) saved ({n}p)',
+      dlNoteSvgOut: 'Outline SVG saved ({n}p)'
     },
     ko: {
       toolTitle: '바코드 & 제품 라벨 생성기',
@@ -604,10 +615,10 @@
       toastLoadErr: '올바른 프로젝트 JSON 파일이 아닙니다',
       toastSampleLoaded: '배치 예시 목록을 불러왔습니다',
       toastFormatAdapted: '{fmt} 규격에 맞게 코드를 자동 변환했습니다',
-      dlNotePdf: 'PDF 저장 완료 · 100% 실제 크기로 인쇄하세요.',
-      dlNoteJpg: 'JPG 저장 완료 ({n}개).',
-      dlNoteSvgEdit: '편집용 SVG({unit}) 저장 완료 ({n}개).',
-      dlNoteSvgOut: '아웃라인 SVG 저장 완료 ({n}개).'
+      dlNotePdf: 'PDF 저장 완료 (1:1 벡터). 100% 인쇄 권장.',
+      dlNoteJpg: 'JPG 저장 완료 ({n}p)',
+      dlNoteSvgEdit: '편집 가능 SVG ({unit}) 저장 완료 ({n}p)',
+      dlNoteSvgOut: '아웃라인 SVG 저장 완료 ({n}p)'
     },
     ja: {
       toolTitle: 'バーコード＆商品ラベル作成',
@@ -762,10 +773,10 @@
       toastLoadErr: '無効なJSONファイルです',
       toastSampleLoaded: 'サンプルリストを読み込みました',
       toastFormatAdapted: '{fmt} 規格に合わせてコードを自動変換しました',
-      dlNotePdf: 'PDF保存完了 · 100%実寸で印刷してください。',
-      dlNoteJpg: 'JPG保存完了（{n}件）。',
-      dlNoteSvgEdit: '編集用SVG（{unit}）保存完了（{n}件）。',
-      dlNoteSvgOut: 'アウトラインSVG保存完了（{n}件）。'
+      dlNotePdf: 'PDF保存完了（1:1ベクター）。100%倍率で印刷推奨。',
+      dlNoteJpg: 'JPG保存完了 ({n}p)',
+      dlNoteSvgEdit: '編集可能SVG（{unit}）保存完了 ({n}p)',
+      dlNoteSvgOut: 'アウトラインSVG保存完了 ({n}p)'
     },
     zh: {
       toolTitle: '条形码与商品标签生成器',
@@ -920,10 +931,10 @@
       toastLoadErr: '无效的项目 JSON 文件',
       toastSampleLoaded: '已载入示例批量清单',
       toastFormatAdapted: '已按 {fmt} 规格自动转换条码',
-      dlNotePdf: 'PDF 已保存 · 请按 100% 实际大小打印。',
-      dlNoteJpg: 'JPG 已保存（{n}个）。',
-      dlNoteSvgEdit: '可编辑 SVG（{unit}）已保存（{n}个）。',
-      dlNoteSvgOut: '转曲 SVG 已保存（{n}个）。'
+      dlNotePdf: 'PDF已保存（1:1矢量）。建议按100%打印。',
+      dlNoteJpg: 'JPG已保存 ({n}p)',
+      dlNoteSvgEdit: '可编辑SVG（{unit}）已保存 ({n}p)',
+      dlNoteSvgOut: '转曲SVG已保存 ({n}p)'
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

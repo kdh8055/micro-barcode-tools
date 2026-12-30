@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;600;700&family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Micro Studio UI v2.9 Core + Tool Styles (cache-busted) -->
-  <link rel="stylesheet" href="css/micro-core.css?v=2.9" />
-  <link rel="stylesheet" href="css/tool.css?v=2.9" />
+  <!-- Micro Studio UI v2.10 Core + Tool Styles (cache-busted) -->
+  <link rel="stylesheet" href="css/micro-core.css?v=2.10" />
+  <link rel="stylesheet" href="css/tool.css?v=2.10" />
 
   <!-- Export Libraries: jsPDF, JSZip, opentype.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -22,11 +22,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js" defer></script>
 
   <!-- App Scripts (ordered, cache-busted) -->
-  <script src="js/micro-shell.js?v=2.9" defer></script>
-  <script src="js/data.js?v=2.9" defer></script>
-  <script src="js/engine.js?v=2.9" defer></script>
-  <script src="js/export.js?v=2.9" defer></script>
-  <script src="js/app.js?v=2.9" defer></script>
+  <script src="js/micro-shell.js?v=2.10" defer></script>
+  <script src="js/data.js?v=2.10" defer></script>
+  <script src="js/engine.js?v=2.10" defer></script>
+  <script src="js/export.js?v=2.10" defer></script>
+  <script src="js/app.js?v=2.10" defer></script>
 </head>
 <body>
   <div class="app" id="appRoot" data-ui-mode="basic">
@@ -114,14 +114,14 @@
             </button>
           </div>
           <div class="row">
-            <div class="field" style="flex:1.55;">
+            <div class="field" style="flex:1.22;">
               <label data-i18n="lblOutputMode">Output Mode</label>
               <div class="seg" id="segOutputMode">
                 <button type="button" data-val="single" class="active" data-i18n="optSingle">Single Label</button>
                 <button type="button" data-val="sheet" data-i18n="optSheet">Sticker Sheet</button>
               </div>
             </div>
-            <div class="field" style="flex:1.05;">
+            <div class="field" style="flex:1;">
               <label data-i18n="lblUnit">Unit</label>
               <div class="seg seg-unit" id="segUnit">
                 <button type="button" data-val="mm" class="active">mm</button>
