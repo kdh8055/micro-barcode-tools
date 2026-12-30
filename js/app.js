@@ -669,7 +669,7 @@
     if (!currentDoc) return;
     const n = currentDoc.pages.length;
     const m = currentDoc.meta;
-    const unitTag = state.unit === 'in' ? 'in' : 'mm';
+    const unitTag = state.unit === 'in' ? 'inch' : 'mm';
 
     const banner = document.getElementById('dlScopeBanner');
     if (banner) {
