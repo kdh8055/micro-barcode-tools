@@ -625,14 +625,15 @@
     const gapUnit = clamp(ih * 0.055, compact ? 0.65 : 1.15, 2.8);
 
     // Determine barcode X-dimension (module width) & scanability metrics
+    // Quiet Zone is measured from label edge (not stacked on top of padX!) per ISO/GS1 standards
     let moduleW = 0.33;
     let totalBarsW = iw * 0.8;
     let scanStatus = 'ok'; // 'ok' | 'warn' | 'err'
-    const qzTarget = clamp(Number(state.quietZoneMm) || 3.0, 1.5, Math.max(1.5, iw * 0.18));
+    const qzTarget = clamp(Number(state.quietZoneMm) || 3.0, 1.5, Math.max(1.5, w * 0.18));
     const hasGs1Lead = enc.ok && enc.gs1Groups && enc.gs1Groups.lead;
     const hasGs1Trail = enc.ok && enc.gs1Groups && enc.gs1Groups.trail;
-    const effectiveQz = Math.max(qzTarget, hasGs1Lead ? 2.6 : 1.8);
-    const maxBarAreaW = Math.max(8, iw - effectiveQz * 2);
+    const effectiveQz = Math.max(qzTarget, hasGs1Lead ? Math.max(3.6, padX + 1.2) : Math.max(2.0, padX));
+    const maxBarAreaW = Math.max(8, w - effectiveQz * 2);
 
     const densityCap = state.barDensity === 'compact' ? 0.28 : (state.barDensity === 'wide' ? 0.48 : 0.36);
 
