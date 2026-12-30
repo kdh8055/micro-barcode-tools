@@ -1265,7 +1265,10 @@
       body += `  </g>\n`;
     });
 
-    return `${xmlDecl}<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${fmt(page.w)}mm" height="${fmt(page.h)}mm" viewBox="0 0 ${fmt(page.w)} ${fmt(page.h)}">\n${body}</svg>`;
+    const isIn = opts.unit === 'in';
+    const wAttr = isIn ? `${Number((page.w / 25.4).toFixed(4))}in` : `${fmt(page.w)}mm`;
+    const hAttr = isIn ? `${Number((page.h / 25.4).toFixed(4))}in` : `${fmt(page.h)}mm`;
+    return `${xmlDecl}<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${wAttr}" height="${hAttr}" viewBox="0 0 ${fmt(page.w)} ${fmt(page.h)}">\n${body}</svg>`;
   }
 
   BC.engine = {

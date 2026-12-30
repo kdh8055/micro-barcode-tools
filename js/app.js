@@ -664,21 +664,21 @@
     if (!currentDoc) return;
     const n = currentDoc.pages.length;
     const m = currentDoc.meta;
+    const unitTag = state.unit === 'in' ? 'in' : 'mm';
 
     const banner = document.getElementById('dlScopeBanner');
     if (banner) {
+      const dim = state.unit === 'in'
+        ? `${(m.labelW / MM_PER_IN).toFixed(2)}×${(m.labelH / MM_PER_IN).toFixed(2)} in`
+        : `${fmt(m.labelW)}×${fmt(m.labelH)} mm`;
       if (m.mode === 'sheet') {
         banner.textContent = t('dlScopeSheet')
           .replace('{n}', n)
           .replace('{sheet}', m.sheetLabel)
           .replace('{count}', m.totalLabels);
       } else if (n === 1) {
-        const dim = state.unit === 'in'
-          ? `${(m.labelW / MM_PER_IN).toFixed(2)}×${(m.labelH / MM_PER_IN).toFixed(2)} in`
-          : `${fmt(m.labelW)}×${fmt(m.labelH)} mm`;
         banner.textContent = t('dlScopeSingle').replace('{dim}', dim);
       } else {
-        const dim = `${fmt(m.labelW)}×${fmt(m.labelH)} mm`;
         banner.textContent = t('dlScopeMultiSingle').replace('{n}', n).replace('{dim}', dim);
       }
     }
@@ -686,10 +686,12 @@
     const badgeJpg = document.getElementById('badgeJpg');
     const badgeSvgE = document.getElementById('badgeSvgEdit');
     const badgeSvgO = document.getElementById('badgeSvgOut');
+    const svgEditDesc = document.getElementById('svgEditDesc');
     const badgeText = n > 1 ? t('badgeZipFiles').replace('{n}', n) : t('badgeOneFile');
     if (badgeJpg) badgeJpg.textContent = n > 1 ? badgeText : '300 DPI';
-    if (badgeSvgE) badgeSvgE.textContent = n > 1 ? badgeText : 'mm Vector';
+    if (badgeSvgE) badgeSvgE.textContent = n > 1 ? badgeText : `${unitTag} Vector`;
     if (badgeSvgO) badgeSvgO.textContent = n > 1 ? badgeText : '100% Vector';
+    if (svgEditDesc) svgEditDesc.textContent = t('svgEditDesc').replace('{unit}', unitTag);
 
     const setLbl = (id, keySingle, keyZip) => {
       const el = document.querySelector(`#${id} span`);
@@ -764,8 +766,10 @@
     wireSeg('segUnit', (val) => {
       state.unit = val;
       syncNumericInputs();
+      refreshPickers();
       updateTelemetry(currentDoc);
       saveState();
+      if (window.MicroShell) window.MicroShell.syncSegments();
     });
 
     wireSeg('segBarDensity', (val) => {
@@ -1019,7 +1023,8 @@
         btnSvgE.disabled = true;
         try {
           const cnt = await exporter.exportEditableSvg(currentDoc, state);
-          showStatus('svgEditStatus', t('dlNoteSvgEdit').replace('{n}', cnt));
+          const unitTag = state.unit === 'in' ? 'in' : 'mm';
+          showStatus('svgEditStatus', t('dlNoteSvgEdit').replace('{n}', cnt).replace('{unit}', unitTag));
         } catch (err) {
           showStatus('svgEditStatus', err.message || 'SVG export failed');
         } finally {

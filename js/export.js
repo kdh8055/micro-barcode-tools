@@ -39,7 +39,10 @@
       return `MicroStudio_Barcode_${state.format}_${m.sheetId}_${m.totalLabels}labels`;
     }
     const codeSlug = safeSlug(state.batchMode === 'repeat' ? state.code : `${state.format}_Batch`);
-    return `MicroStudio_Barcode_${state.format}_${codeSlug}_${Math.round(m.labelW)}x${Math.round(m.labelH)}mm`;
+    const dimSlug = state.unit === 'in'
+      ? `${(m.labelW / 25.4).toFixed(2)}x${(m.labelH / 25.4).toFixed(2)}in`
+      : `${Math.round(m.labelW)}x${Math.round(m.labelH)}mm`;
+    return `MicroStudio_Barcode_${state.format}_${codeSlug}_${dimSlug}`;
   }
 
   /* ---------- Font Resolution (12호기 CJK + Latin-Ext + Weight Auto-Resolver) ---------- */
@@ -323,8 +326,9 @@
   /* ---------- 3. Editable Text SVG Export ---------- */
   async function exportEditableSvg(doc, state) {
     const base = fileBase(doc, state);
+    const svgOpts = { forEditable: true, xmlDecl: true, unit: state.unit === 'in' ? 'in' : 'mm' };
     if (doc.pages.length === 1) {
-      const svgStr = BC.engine.serializePageSvg(doc.pages[0], { forEditable: true, xmlDecl: true });
+      const svgStr = BC.engine.serializePageSvg(doc.pages[0], svgOpts);
       downloadBlob(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }), `${base}.svg`);
       return 1;
     }
@@ -333,7 +337,7 @@
     const zip = new root.JSZip();
     doc.pages.forEach((p, i) => {
       const suffix = doc.meta.mode === 'sheet' ? `p${pad2(i + 1)}` : `${pad2(i + 1)}_${safeSlug(p.itemCode)}`;
-      zip.file(`${base}_${suffix}.svg`, BC.engine.serializePageSvg(p, { forEditable: true, xmlDecl: true }));
+      zip.file(`${base}_${suffix}.svg`, BC.engine.serializePageSvg(p, svgOpts));
     });
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     downloadBlob(zipBlob, `${base}_EditableSVG.zip`);
@@ -404,7 +408,10 @@
         });
         body += `  </g>\n`;
       });
-      return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${fmt(page.w)}mm" height="${fmt(page.h)}mm" viewBox="0 0 ${fmt(page.w)} ${fmt(page.h)}">\n${body}</svg>`;
+      const isIn = state.unit === 'in';
+      const wAttr = isIn ? `${Number((page.w / 25.4).toFixed(4))}in` : `${fmt(page.w)}mm`;
+      const hAttr = isIn ? `${Number((page.h / 25.4).toFixed(4))}in` : `${fmt(page.h)}mm`;
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${wAttr}" height="${hAttr}" viewBox="0 0 ${fmt(page.w)} ${fmt(page.h)}">\n${body}</svg>`;
     };
 
     if (doc.pages.length === 1) {
